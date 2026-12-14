@@ -8,23 +8,7 @@
     </url>
 
     <url>
-        <loc>https://jpmlblog.github.io/blog/2023/04/13/AML-automl-issue/</loc>
-        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
         <loc>https://jpmlblog.github.io/blog/2020/10/19/AML-dataset-name/</loc>
-        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpmlblog.github.io/blog/2020/08/31/AML-IE11/</loc>
         <lastmod>2026-08-05T05:13:15.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -40,7 +24,15 @@
     </url>
 
     <url>
-        <loc>https://jpmlblog.github.io/blog/2020/08/18/AML-deploy-aci-vnet/</loc>
+        <loc>https://jpmlblog.github.io/blog/2020/08/31/AML-IE11/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpmlblog.github.io/blog/2023/04/13/AML-automl-issue/</loc>
         <lastmod>2026-08-05T05:13:15.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -64,7 +56,7 @@
     </url>
 
     <url>
-        <loc>https://jpmlblog.github.io/blog/2020/06/18/AML-estimate-costs/</loc>
+        <loc>https://jpmlblog.github.io/blog/2020/08/18/AML-deploy-aci-vnet/</loc>
         <lastmod>2026-08-05T05:13:15.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -72,7 +64,7 @@
     </url>
 
     <url>
-        <loc>https://jpmlblog.github.io/blog/2021/01/13/AML-model-inference/</loc>
+        <loc>https://jpmlblog.github.io/blog/2020/06/18/AML-estimate-costs/</loc>
         <lastmod>2026-08-05T05:13:15.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -96,23 +88,15 @@
     </url>
 
     <url>
+        <loc>https://jpmlblog.github.io/blog/2021/01/13/AML-model-inference/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
         <loc>https://jpmlblog.github.io/blog/2020/10/10/AML-network-allow-settings/</loc>
-        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpmlblog.github.io/blog/2021/10/16/AML-resourcegroup-name/</loc>
-        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpmlblog.github.io/blog/2020/10/28/AML-use-behind-vnet/</loc>
         <lastmod>2026-08-05T05:13:15.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -128,7 +112,31 @@
     </url>
 
     <url>
+        <loc>https://jpmlblog.github.io/blog/2021/10/16/AML-resourcegroup-name/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
         <loc>https://jpmlblog.github.io/blog/2020/11/30/AML-scheduled-pipeline/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpmlblog.github.io/blog/2021/08/25/AMLSC-service-retirement/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpmlblog.github.io/blog/2020/10/28/AML-use-behind-vnet/</loc>
         <lastmod>2026-08-05T05:13:15.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -144,14 +152,6 @@
     </url>
 
     <url>
-        <loc>https://jpmlblog.github.io/blog/2022/05/18/AML_available-using-the-v2-API/</loc>
-        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
         <loc>https://jpmlblog.github.io/blog/2025/04/10/AML_deprecate-CLI-v1/</loc>
         <lastmod>2026-08-05T05:13:15.000Z</lastmod>
         <changefreq>weekly</changefreq>
@@ -160,7 +160,7 @@
     </url>
 
     <url>
-        <loc>https://jpmlblog.github.io/blog/2025/04/10/AML_deprecate-SDK-v1/</loc>
+        <loc>https://jpmlblog.github.io/blog/2022/05/18/AML_available-using-the-v2-API/</loc>
         <lastmod>2026-08-05T05:13:15.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -168,7 +168,15 @@
     </url>
 
     <url>
-        <loc>https://jpmlblog.github.io/blog/2021/08/25/AMLSC-service-retirement/</loc>
+        <loc>https://jpmlblog.github.io/blog/2021/10/21/AML_example_pipeline_lifecycle/</loc>
+        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.6</priority>
+
+    </url>
+
+    <url>
+        <loc>https://jpmlblog.github.io/blog/2025/04/10/AML_deprecate-SDK-v1/</loc>
         <lastmod>2026-08-05T05:13:15.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
@@ -201,14 +209,6 @@
 
     <url>
         <loc>https://jpmlblog.github.io/blog/2020/01/01/about-jpmlblog/</loc>
-        <lastmod>2026-08-05T05:13:15.000Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-
-    </url>
-
-    <url>
-        <loc>https://jpmlblog.github.io/blog/2021/10/21/AML_example_pipeline_lifecycle/</loc>
         <lastmod>2026-08-05T05:13:15.000Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>

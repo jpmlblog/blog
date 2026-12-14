@@ -153,7 +153,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:27:02.471Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -209,12 +209,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>データセットの名前に漢字などの全角文字を使用した場合、登録後に Azure Machine Learning スタジオから参照できなくなる事象が報告されています。Azure Machine Learning の利用における名前付け規則などを踏まえ、現在確認されている事象について紹介いたします。  </p>
+      <p>データセットの名前に漢字などの全角文字を使用した場合、登録後に Azure Machine Learning スタジオから参照できなくなる事象が報告されています。Azure Machine Learning の利用における名前付け規則などを踏まえ、現在確認されている事象について紹介いたします。  </p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="名前付け規則について"><a href="#名前付け規則について" class="headerlink" title="名前付け規則について"></a>名前付け規則について</h2><p>Azure Machine Learning で使用するリソースの名前付け規則として、下記公開情報をのとおり、ワークスペースのリソースと、これを作成するリソース グループに名前付けの規則がございます。  </p>
+<h2 id="名前付け規則について" data-numbered-heading><a href="#名前付け規則について" class="headerlink" title="名前付け規則について"></a><span class="heading-number">1.</span> 名前付け規則について</h2><p>Azure Machine Learning で使用するリソースの名前付け規則として、下記公開情報をのとおり、ワークスペースのリソースと、これを作成するリソース グループに名前付けの規則がございます。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/azure-resource-manager/management/resource-name-rules#microsoftmachinelearningservices">Azure リソースの名前付け規則と制限事項 #Microsoft.MachineLearningServices</a><blockquote>
 <table>
@@ -253,14 +253,14 @@
 </li>
 </ul>
 <hr>
-<h3 id="データセットの名前付けで発生する事象について"><a href="#データセットの名前付けで発生する事象について" class="headerlink" title="データセットの名前付けで発生する事象について"></a>データセットの名前付けで発生する事象について</h3><p>データセットを登録する際に指定する名前には、上述のような公開情報や、機械的な名前検証が行われません。しかしながら、UTF-8 の 1 バイト コード以外の文字 (漢字などの全角文字や異なる言語の文字) を使用した場合、登録後に Azure Machine Learning スタジオで参照できなくなるといった現象が報告されています。  </p>
+<h3 id="データセットの名前付けで発生する事象について" data-numbered-heading><a href="#データセットの名前付けで発生する事象について" class="headerlink" title="データセットの名前付けで発生する事象について"></a><span class="heading-number">1.1</span> データセットの名前付けで発生する事象について</h3><p>データセットを登録する際に指定する名前には、上述のような公開情報や、機械的な名前検証が行われません。しかしながら、UTF-8 の 1 バイト コード以外の文字 (漢字などの全角文字や異なる言語の文字) を使用した場合、登録後に Azure Machine Learning スタジオで参照できなくなるといった現象が報告されています。  </p>
 <p>例えば、下記の通り全角の “Ｄａｔａｓｅｔ” という名前で登録するとします。  </p>
 <p><img src="https://jpmlblog.github.io/images/AML-dataset-name/name-of-dataset.png" width=800px align="left"><br clear="left"></p>
 <p>これをクリックすると、以下の通り HTTP 404 エラーが表示されます。  </p>
 <p><img src="https://jpmlblog.github.io/images/AML-dataset-name/name-of-dataset-error.png" width=400px align="left"><br clear="left"></p>
 <p><img src="https://jpmlblog.github.io/images/AML-dataset-name/name-of-dataset-error-detail.png" width=350px align="left"><br clear="left"></p>
 <hr>
-<h3 id="対処方法について"><a href="#対処方法について" class="headerlink" title="対処方法について"></a>対処方法について</h3><p>このデータセットを Azure Machine Learning スタジオ上で登録解除しようとしても、正常に処理が進まず失敗します。この事象は、現在 (2020&#x2F;10&#x2F;19) 弊社開発部門にフィードバックを行い調査中となります。  </p>
+<h3 id="対処方法について" data-numbered-heading><a href="#対処方法について" class="headerlink" title="対処方法について"></a><span class="heading-number">1.2</span> 対処方法について</h3><p>このデータセットを Azure Machine Learning スタジオ上で登録解除しようとしても、正常に処理が進まず失敗します。この事象は、現在 (2020&#x2F;10&#x2F;19) 弊社開発部門にフィードバックを行い調査中となります。  </p>
 <p>回避策として、Azure Machine Learning の CLI 拡張機能をすることでこれを登録解除することが出来ます。下記公開情報に従い、拡張機能のインストールおよびデータセットの登録解除をお試しください。  </p>
 <ul>
 <li><p><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/reference-azure-machine-learning-cli">Azure Machine Learning の CLI 拡張機能のインストールと使用</a>  </p>

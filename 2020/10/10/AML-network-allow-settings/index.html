@@ -145,7 +145,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:27:02.471Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -201,12 +201,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>オンプレミスの環境から Azure Machine Learning のサービスを利用する際、外部ネットワーク宛の通信をファイアウォールやプロキシ サーバー等によって制御している場合に、許可すべきホスト名等の情報をご紹介します。  </p>
+      <p>オンプレミスの環境から Azure Machine Learning のサービスを利用する際、外部ネットワーク宛の通信をファイアウォールやプロキシ サーバー等によって制御している場合に、許可すべきホスト名等の情報をご紹介します。  </p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="ホスト名ベースの許可"><a href="#ホスト名ベースの許可" class="headerlink" title="ホスト名ベースの許可"></a>ホスト名ベースの許可</h2><p>Azure Machine Learning で使用する通信先ホスト名の一覧は以下サイトに一覧化されております。これらのホスト名宛の送信方向の通信を許可するよう設定ください。(2022&#x2F;1&#x2F;13 時点)  </p>
+<h2 id="ホスト名ベースの許可" data-numbered-heading><a href="#ホスト名ベースの許可" class="headerlink" title="ホスト名ベースの許可"></a><span class="heading-number">1.</span> ホスト名ベースの許可</h2><p>Azure Machine Learning で使用する通信先ホスト名の一覧は以下サイトに一覧化されております。これらのホスト名宛の送信方向の通信を許可するよう設定ください。(2022&#x2F;1&#x2F;13 時点)  </p>
 <ul>
 <li><p><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-access-azureml-behind-firewall#microsoft-hosts">ネットワークの着信トラフィックおよび送信トラフィックを構成する - # Microsoft のホスト</a></p>
 <p>※ &lt;storage&gt; を、使用している Azure Machine Learning ワークスペースの既定のストレージ アカウント名に置き換えてください。</p>
@@ -221,7 +221,7 @@
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-access-azureml-behind-firewall#r-hosts">ネットワークの着信トラフィックおよび送信トラフィックを構成する - # R のホスト</a></li>
 </ul>
 <hr>
-<h2 id="WebSocket-の考慮"><a href="#WebSocket-の考慮" class="headerlink" title="WebSocket の考慮"></a>WebSocket の考慮</h2><p>ネットワーク機器などで WebSocket の通信をブロックしている場合、上述したホスト名一覧について許可いただくことをお勧めいたします。<br>以下のホスト名について WebSocket の通信を許可するよう設定ください。  </p>
+<h2 id="WebSocket-の考慮" data-numbered-heading><a href="#WebSocket-の考慮" class="headerlink" title="WebSocket の考慮"></a><span class="heading-number">2.</span> WebSocket の考慮</h2><p>ネットワーク機器などで WebSocket の通信をブロックしている場合、上述したホスト名一覧について許可いただくことをお勧めいたします。<br>以下のホスト名について WebSocket の通信を許可するよう設定ください。  </p>
 <p><del>*.azureml.ms</del> (2021&#x2F;6&#x2F;17 削除)<br><del>*.notebooks.azure.net</del> (2021&#x2F;6&#x2F;17 削除)<br><del>*.experiments.azureml.net</del>  (2022&#x2F;1&#x2F;13 削除)<br>*.instances.azureml.net<br>*.instances.azureml.ms  </p>
 <p>今後サービス側機能の変更によって別のホスト名で WebSocket 通信を必須とする場合がございますので、その際には適宜許可を追加頂くことをご検討ください。</p>
 <ul>
@@ -231,7 +231,7 @@
 </li>
 </ul>
 <hr>
-<h2 id="IP-アドレスの範囲指定で許可する場合"><a href="#IP-アドレスの範囲指定で許可する場合" class="headerlink" title="IP アドレスの範囲指定で許可する場合"></a>IP アドレスの範囲指定で許可する場合</h2><p>下記サイトに紹介されている IP アドレス一覧を使用して許可する方法につきましては、以下サイトの機能をご利用いただける可能性がございます。実装方法などの確認が必要な場合、 Azure Network 観点にてお問い合わせください。  </p>
+<h2 id="IP-アドレスの範囲指定で許可する場合" data-numbered-heading><a href="#IP-アドレスの範囲指定で許可する場合" class="headerlink" title="IP アドレスの範囲指定で許可する場合"></a><span class="heading-number">3.</span> IP アドレスの範囲指定で許可する場合</h2><p>下記サイトに紹介されている IP アドレス一覧を使用して許可する方法につきましては、以下サイトの機能をご利用いただける可能性がございます。実装方法などの確認が必要な場合、 Azure Network 観点にてお問い合わせください。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/virtual-network/service-tags-overview#service-tags-on-premises">オンプレミスのサービス タグ</a></li>
 </ul>

@@ -154,7 +154,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:27:02.471Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -210,7 +210,7 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Azure Machine Learning SDK v2 を使用し、以下の Azure Machine Learning パイプラインの利用例について紹介させていただきます。今回紹介するライフサイクルは次の通りです。  </p>
+      <p>Azure Machine Learning SDK v2 を使用し、以下の Azure Machine Learning パイプラインの利用例について紹介させていただきます。今回紹介するライフサイクルは次の通りです。  </p>
 <ul>
 <li>自動機械学習を実行</li>
 <li>ベスト モデルを選択して Managed Online Endpoint にデプロイ</li>
@@ -224,22 +224,22 @@
 <br>
 
 <hr>
-<h2 id="イメージ"><a href="#イメージ" class="headerlink" title="イメージ"></a>イメージ</h2><p>&#x2F;&#x2F; ライフサイクルは以下のようなイメージです。これを参考に後述の手順をご確認ください。<br><img src="https://jpmlblog.github.io/images/AML_example_pipeline_lifecycle_v2/lifecycle-image.png" width=900px align="left" border="1"><br clear="left">  </p>
-<h2 id="準備"><a href="#準備" class="headerlink" title="準備"></a>準備</h2><p>以下リンクより sample-pipeline-sdkv2.zip ファイルをダウンロードし、ローカル上で解凍します。解凍後のフォルダーを、Azure Machine Learning Studio の Notebooks メニューのファイル ツリーのうち、任意の場所にアップロードします。</p>
+<h2 id="イメージ" data-numbered-heading><a href="#イメージ" class="headerlink" title="イメージ"></a><span class="heading-number">1.</span> イメージ</h2><p>&#x2F;&#x2F; ライフサイクルは以下のようなイメージです。これを参考に後述の手順をご確認ください。<br><img src="https://jpmlblog.github.io/images/AML_example_pipeline_lifecycle_v2/lifecycle-image.png" width=900px align="left" border="1"><br clear="left">  </p>
+<h2 id="準備" data-numbered-heading><a href="#準備" class="headerlink" title="準備"></a><span class="heading-number">2.</span> 準備</h2><p>以下リンクより sample-pipeline-sdkv2.zip ファイルをダウンロードし、ローカル上で解凍します。解凍後のフォルダーを、Azure Machine Learning Studio の Notebooks メニューのファイル ツリーのうち、任意の場所にアップロードします。</p>
 <ul>
 <li><a href="https://jpmlblog.github.io/files/AML_example_pipeline_lifecycle_v2/sample-pipeline-sdkv2.zip" title="sample-pipeline-sdkv2.zip">sample-pipeline-sdkv2.zip</a></li>
 </ul>
 <p>※ 保存されているファイル一覧<br>　・ data フォルダー<br>　　 ├ MLTable ファイル<br>　　 └ training-machine-dataset.csv ファイル<br>　・ aml-pipeline-sample-sdkv2.ipynb ファイル<br>　・ test.json ファイル  </p>
 <p>&#x2F;&#x2F; フォルダーを配置した状態<br><img src="https://jpmlblog.github.io/images/AML_example_pipeline_lifecycle_v2/folder_upload.png" width=700px align="left" border="1"><br clear="left">  </p>
 <p>&#x2F;&#x2F; 上記ファイルを使って以下のような処理を行うパイプラインを作成します。<br><img src="https://jpmlblog.github.io/images/AML_example_pipeline_lifecycle_v2/pipeline-image.png" width=700px align="left" border="1"><br clear="left">  </p>
-<h2 id="ノートブックの実行"><a href="#ノートブックの実行" class="headerlink" title="ノートブックの実行"></a>ノートブックの実行</h2><p> sample-pipeline-sdkv2.zip の解凍後、aml-pipeline-sample-sdkv2.ipynb を選択し <code>[カーネルを再起動し、すべてのセルを実行する]</code> をクリックします。実行時には cpu-cluster という名前の STANDARD_DS3_V2 のコンピューティング クラスターが作成されます。既に存在する場合はそのコンピューティング クラスターを使用します。また、AutoML によって生成されたモデルをデプロイしたマネージド オンライン エンドポイントが作成されます。</p>
+<h2 id="ノートブックの実行" data-numbered-heading><a href="#ノートブックの実行" class="headerlink" title="ノートブックの実行"></a><span class="heading-number">3.</span> ノートブックの実行</h2><p> sample-pipeline-sdkv2.zip の解凍後、aml-pipeline-sample-sdkv2.ipynb を選択し <code>[カーネルを再起動し、すべてのセルを実行する]</code> をクリックします。実行時には cpu-cluster という名前の STANDARD_DS3_V2 のコンピューティング クラスターが作成されます。既に存在する場合はそのコンピューティング クラスターを使用します。また、AutoML によって生成されたモデルをデプロイしたマネージド オンライン エンドポイントが作成されます。</p>
 <p><img src="https://jpmlblog.github.io/images/AML_example_pipeline_lifecycle_v2/execute-notebook.png" width=700px align="left" border="1"><br clear="left">  </p>
-<h2 id="パイプラインの公開"><a href="#パイプラインの公開" class="headerlink" title="パイプラインの公開"></a>パイプラインの公開</h2><p>実行が終了すると、以下の通りエンドポイントとパイプラインが作成されるため、正常に実行が終了していることを確認して <code>[公開]</code> ボタンをクリックし、任意の名前で実行します。実行後、パイプライン エンドポイントが作成されます。(サンプル では automl_regression_and_deployment という名前になります。)  </p>
+<h2 id="パイプラインの公開" data-numbered-heading><a href="#パイプラインの公開" class="headerlink" title="パイプラインの公開"></a><span class="heading-number">4.</span> パイプラインの公開</h2><p>実行が終了すると、以下の通りエンドポイントとパイプラインが作成されるため、正常に実行が終了していることを確認して <code>[公開]</code> ボタンをクリックし、任意の名前で実行します。実行後、パイプライン エンドポイントが作成されます。(サンプル では automl_regression_and_deployment という名前になります。)  </p>
 <p>&#x2F;&#x2F; ノートブックで定義したパイプラインの実行結果 (この画面で [公開] ボタンを押す)<br><img src="https://jpmlblog.github.io/images/AML_example_pipeline_lifecycle_v2/created_pipeline.png" width=600px align="left" border="1"><br clear="left">  </p>
 <p>&#x2F;&#x2F; 外部から呼び出せるように公開されたパイプラインのエンドポイント<br><img src="https://jpmlblog.github.io/images/AML_example_pipeline_lifecycle_v2/published-pipeline.png" width=600px align="left" border="1"><br clear="left">  </p>
 <p>&#x2F;&#x2F; 自動機械学習によって作成されたモデルをデプロイしたリアルタイム エンドポイント<br><img src="https://jpmlblog.github.io/images/AML_example_pipeline_lifecycle_v2/created_endpoint.png" width=600px align="left" border="1"><br clear="left">  </p>
 <hr>
-<h2 id="パイプラインの使用"><a href="#パイプラインの使用" class="headerlink" title="パイプラインの使用"></a>パイプラインの使用</h2><p>※ 現在作成中となります。</p>
+<h2 id="パイプラインの使用" data-numbered-heading><a href="#パイプラインの使用" class="headerlink" title="パイプラインの使用"></a><span class="heading-number">5.</span> パイプラインの使用</h2><p>※ 現在作成中となります。</p>
 <hr>
 <p><code>変更履歴</code><br><code>2023/02/28 created by Narita</code><br><code>2023/03/01 modified by Mochizuki</code>  </p>
 <p>※ 本記事は 「<a href="https://jpmlblog.github.io/blog/2020/01/01/about-jpmlblog/">jpmlblog について</a>」 の留意事項に準じます。<br>※ 併せて 「<a href="https://jpmlblog.github.io/blog/">ホームページ</a>」 および 「<a href="https://jpmlblog.github.io/blog/archives/">記事一覧</a>」 もご参照いただければ幸いです。  </p>

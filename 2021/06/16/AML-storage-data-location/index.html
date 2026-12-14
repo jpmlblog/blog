@@ -152,7 +152,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:27:02.471Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -208,12 +208,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Azure Machine Learning Studio で作成した実験用ノートブック ファイルやスクリプト、実験時のログ、アップロードしたファイルなどは、Azure Machine Learning ワークスペース既定のストレージ アカウントに格納されます。お問い合わせをいただくことが多い格納先について紹介します。  </p>
+      <p>Azure Machine Learning Studio で作成した実験用ノートブック ファイルやスクリプト、実験時のログ、アップロードしたファイルなどは、Azure Machine Learning ワークスペース既定のストレージ アカウントに格納されます。お問い合わせをいただくことが多い格納先について紹介します。  </p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="Notebooks-メニューから参照可能なファイル"><a href="#Notebooks-メニューから参照可能なファイル" class="headerlink" title="Notebooks メニューから参照可能なファイル"></a>Notebooks メニューから参照可能なファイル</h2><p>Azure Machine Learning Studio の [Notebooks] メニューより参照可能なファイルやフォルダーは、ワークスペースが既定で使用するストレージ アカウントの [ファイル共有] の <code>code-&lt;GUID&gt;/Users</code> 配下に格納されます。  </p>
+<h2 id="Notebooks-メニューから参照可能なファイル" data-numbered-heading><a href="#Notebooks-メニューから参照可能なファイル" class="headerlink" title="Notebooks メニューから参照可能なファイル"></a><span class="heading-number">1.</span> Notebooks メニューから参照可能なファイル</h2><p>Azure Machine Learning Studio の [Notebooks] メニューより参照可能なファイルやフォルダーは、ワークスペースが既定で使用するストレージ アカウントの [ファイル共有] の <code>code-&lt;GUID&gt;/Users</code> 配下に格納されます。  </p>
 <p>また、このファイル共有はコンピューティング インスタンスにログオンした時に、<code>/mnt/batch/tasks/shared/LS_root/mounts/clusters/&#123;コンピューティング インスタンス名&#125;/code</code> というパスに自動でマウントされます。    </p>
 <ul>
 <li><p>例: Azure Machine Learning Studio の [Notebooks] メニューのフォルダー ツリー  </p>
@@ -227,7 +227,7 @@
 </li>
 </ul>
 <hr>
-<h2 id="実験の成果物"><a href="#実験の成果物" class="headerlink" title="実験の成果物"></a>実験の成果物</h2><p>Azure Machine Learning Studio の [実験] メニューより参照可能な成果物 (ログ ファイルやモデル ファイル等) は、ワークスペースが既定で使用するストレージ アカウントの [Blob コンテナー] の <code>azureml/ExperimentRun/dcid.&lt;実行 ID&gt;</code> 配下に格納されます。  </p>
+<h2 id="実験の成果物" data-numbered-heading><a href="#実験の成果物" class="headerlink" title="実験の成果物"></a><span class="heading-number">2.</span> 実験の成果物</h2><p>Azure Machine Learning Studio の [実験] メニューより参照可能な成果物 (ログ ファイルやモデル ファイル等) は、ワークスペースが既定で使用するストレージ アカウントの [Blob コンテナー] の <code>azureml/ExperimentRun/dcid.&lt;実行 ID&gt;</code> 配下に格納されます。  </p>
 <ul>
 <li><p>例: Azure Machine Learning Studio の [実験] メニューの [詳細] タブ  </p>
 <p> <img src="https://jpmlblog.github.io/images/AML-data-location/AML-UI-experiment-detail.png" width=500px align="left"><br clear="left">  </p>

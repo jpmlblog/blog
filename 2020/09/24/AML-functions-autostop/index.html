@@ -159,7 +159,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:27:02.471Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -215,7 +215,7 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Azure Functions のタイマー トリガーを使用して、Azure Machine Learning のコンピューティング インスタンスを自動停止する方法を紹介します。</p>
+      <p>Azure Functions のタイマー トリガーを使用して、Azure Machine Learning のコンピューティング インスタンスを自動停止する方法を紹介します。</p>
 <span id="more"></span>
 <br>
 
@@ -229,7 +229,7 @@
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/azure-functions/functions-create-scheduled-function">Azure でタイマーによってトリガーされる関数を作成する</a></li>
 </ul>
 <hr>
-<h2 id="事前準備"><a href="#事前準備" class="headerlink" title="事前準備"></a>事前準備</h2><p>本記事では、Visual Studio Code を使用して Azure Functions へデプロイを行います。事前に以下を満たしているかご確認ください。  </p>
+<h2 id="事前準備" data-numbered-heading><a href="#事前準備" class="headerlink" title="事前準備"></a><span class="heading-number">1.</span> 事前準備</h2><p>本記事では、Visual Studio Code を使用して Azure Functions へデプロイを行います。事前に以下を満たしているかご確認ください。  </p>
 <ul>
 <li>Azure Machine Learning <a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-workspace#create-a-workspace">ワークスペース リソースの作成</a></li>
 <li>Azure Machine Learning ワークスペース リソースへの<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-setup-authentication#service-principal-authentication">サービス プリンシパル認証設定</a><br>(手順参考) 「<a target="_blank" rel="noopener" href="https://github.com/Azure/MachineLearningNotebooks/blob/master/how-to-use-azureml/manage-azureml-service/authentication-in-azureml/authentication-in-azureml.ipynb">Authentication in Azure Machine Learning</a>」 の Service Principal Authentication セクション  </li>
@@ -237,7 +237,7 @@
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/azure-functions/functions-develop-vs-code?tabs=csharp#install-the-azure-functions-extension">Azure Functions 拡張機能</a> のインストール</li>
 </ul>
 <hr>
-<h2 id="設定手順"><a href="#設定手順" class="headerlink" title="設定手順"></a>設定手順</h2><h3 id="Azure-Functions-のリソースの作成"><a href="#Azure-Functions-のリソースの作成" class="headerlink" title="Azure Functions のリソースの作成"></a>Azure Functions のリソースの作成</h3><p>Azure ポータルより Function App リソースを作成します。設定項目は、後述の画像を参照ください。Visual Studio Code からも作成可能ですが、リソース グループの指定ができないため、本手順では Azure ポータルを使用します。</p>
+<h2 id="設定手順" data-numbered-heading><a href="#設定手順" class="headerlink" title="設定手順"></a><span class="heading-number">2.</span> 設定手順</h2><h3 id="Azure-Functions-のリソースの作成" data-numbered-heading><a href="#Azure-Functions-のリソースの作成" class="headerlink" title="Azure Functions のリソースの作成"></a><span class="heading-number">2.1</span> Azure Functions のリソースの作成</h3><p>Azure ポータルより Function App リソースを作成します。設定項目は、後述の画像を参照ください。Visual Studio Code からも作成可能ですが、リソース グループの指定ができないため、本手順では Azure ポータルを使用します。</p>
 <p>(参考) <a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/azure-functions/functions-create-first-azure-function">Azure Portal で初めての関数を作成する</a><br>(参考) <a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/azure-functions/functions-create-first-function-vs-code?pivots=programming-language-python">クイック スタート:Visual Studio Code を使用して Azure で関数を作成する</a>  </p>
 <p>設定例:</p>
 <ul>
@@ -259,7 +259,7 @@
 <img src="https://jpmlblog.github.io/images/AML-functions-autostop/create-functions-resource-2.png" width=600px>  
 <br>
 
-<h3 id="Azure-Functions-プロジェクトの作成"><a href="#Azure-Functions-プロジェクトの作成" class="headerlink" title="Azure Functions プロジェクトの作成"></a>Azure Functions プロジェクトの作成</h3><p>Visual Studio Code を起動し、新しいプロジェクトを作成します。</p>
+<h3 id="Azure-Functions-プロジェクトの作成" data-numbered-heading><a href="#Azure-Functions-プロジェクトの作成" class="headerlink" title="Azure Functions プロジェクトの作成"></a><span class="heading-number">2.2</span> Azure Functions プロジェクトの作成</h3><p>Visual Studio Code を起動し、新しいプロジェクトを作成します。</p>
 <ul>
 <li>アクティビティ バーの Azure アイコンを選択、 [Functions] 領域で [Create New Project (新しいプロジェクトの作成)] アイコンを選択します。</li>
 </ul>
@@ -295,7 +295,7 @@
 </ul>
 <img src="https://jpmlblog.github.io/images/AML-functions-autostop/create-new-project-7.png" width=400px>  
 
-<h3 id="コード-ファイルの編集"><a href="#コード-ファイルの編集" class="headerlink" title="コード ファイルの編集"></a>コード ファイルの編集</h3><p>Azure Functions プロジェクトに含まれるコード ファイル (__init__.py、function.json、requirements.txt) を編集します。  </p>
+<h3 id="コード-ファイルの編集" data-numbered-heading><a href="#コード-ファイルの編集" class="headerlink" title="コード ファイルの編集"></a><span class="heading-number">2.3</span> コード ファイルの編集</h3><p>Azure Functions プロジェクトに含まれるコード ファイル (__init__.py、function.json、requirements.txt) を編集します。  </p>
 <ul>
 <li><p>__init__.py</p>
 <ul>
@@ -319,7 +319,7 @@
 <li><p>requirements.txt<br>azureml-core を追加します。  </p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># DO NOT include azure-functions-worker in this file</span></span><br><span class="line"><span class="comment"># The Python Worker is managed by Azure Functions platform</span></span><br><span class="line"><span class="comment"># Manually managing azure-functions-worker may cause unexpected issues</span></span><br><span class="line"></span><br><span class="line">azure-functions</span><br><span class="line">azureml-core</span><br></pre></td></tr></table></figure></li>
 </ul>
-<h3 id="プロジェクトのデプロイ"><a href="#プロジェクトのデプロイ" class="headerlink" title="プロジェクトのデプロイ"></a>プロジェクトのデプロイ</h3><p>Visual Studio Code より、Azure Functions プロジェクトのデプロイを行います。デプロイ後にコード ファイルの再編集した場合でも、再度デプロイを実行することで変更を反映することが可能です。  </p>
+<h3 id="プロジェクトのデプロイ" data-numbered-heading><a href="#プロジェクトのデプロイ" class="headerlink" title="プロジェクトのデプロイ"></a><span class="heading-number">2.4</span> プロジェクトのデプロイ</h3><p>Visual Studio Code より、Azure Functions プロジェクトのデプロイを行います。デプロイ後にコード ファイルの再編集した場合でも、再度デプロイを実行することで変更を反映することが可能です。  </p>
 <ul>
 <li><p>Visual Studio Code の [Functions] 領域より作成した Azure Functions リソースを右クリックし、[Deploy to Function App…] を選択します。  </p>
 <img src="https://jpmlblog.github.io/images/AML-functions-autostop/deploy-functions-project-1.png" width=400px>  
@@ -331,7 +331,7 @@
 <img src="https://jpmlblog.github.io/images/AML-functions-autostop/deploy-functions-project-3.png" width=400px></li>
 </ul>
 <hr>
-<h2 id="動作確認"><a href="#動作確認" class="headerlink" title="動作確認"></a>動作確認</h2><p>Azure ポータルより、作成した Function App リソースの [関数] メニューを表示し、タイマー トリガーが存在し、有効になっていることを確認します。  </p>
+<h2 id="動作確認" data-numbered-heading><a href="#動作確認" class="headerlink" title="動作確認"></a><span class="heading-number">3.</span> 動作確認</h2><p>Azure ポータルより、作成した Function App リソースの [関数] メニューを表示し、タイマー トリガーが存在し、有効になっていることを確認します。  </p>
 <img src="https://jpmlblog.github.io/images/AML-functions-autostop/confirmation-funcapp-1.png" width=700px>  
 
 <p>タイマー トリガーのリンクをクリックすると、デプロイした設定や動作履歴を確認することが可能です。下記画像は、[モニター] メニューより 12:24:59 UTC (-&gt; 概ね 21:25:00 JST) にトリガーが実行されていることが確認できます。  </p>
@@ -339,7 +339,7 @@
 <br>
 
 <hr>
-<h2 id="参考-AzureML-CLI-を使用する場合"><a href="#参考-AzureML-CLI-を使用する場合" class="headerlink" title="(参考) AzureML CLI を使用する場合"></a>(参考) AzureML CLI を使用する場合</h2><p>Azure Machine Learning CLI (AzureML CLI) は Azure CLI への拡張機能です。下記サイトに具体的な使用方法が紹介されております。  </p>
+<h2 id="参考-AzureML-CLI-を使用する場合" data-numbered-heading><a href="#参考-AzureML-CLI-を使用する場合" class="headerlink" title="(参考) AzureML CLI を使用する場合"></a><span class="heading-number">4.</span> (参考) AzureML CLI を使用する場合</h2><p>Azure Machine Learning CLI (AzureML CLI) は Azure CLI への拡張機能です。下記サイトに具体的な使用方法が紹介されております。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/reference-azure-machine-learning-cli">Azure Machine Learning の CLI 拡張機能のインストールと使用</a></li>
 </ul>

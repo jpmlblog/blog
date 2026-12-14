@@ -151,7 +151,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:27:02.471Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -207,7 +207,7 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Azure Machine Learning を仮想ネットワーク環境で使用する場合に、参考となる情報を列記いたします。また、具体的な作成方法などを本記事にて紹介させていただきます。  </p>
+      <p>Azure Machine Learning を仮想ネットワーク環境で使用する場合に、参考となる情報を列記いたします。また、具体的な作成方法などを本記事にて紹介させていただきます。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-network-security-overview">仮想ネットワークの分離とプライバシーの概要</a>  </li>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-secure-workspace-vnet">仮想ネットワークを使用して Azure Machine Learning ワークスペースをセキュリティで保護する</a>  </li>
@@ -219,7 +219,7 @@
 <br>
 
 <hr>
-<h2 id="構築方法について"><a href="#構築方法について" class="headerlink" title="構築方法について"></a>構築方法について</h2><p>ここでは新しく仮想ネットワークを作成し、その配下に各リソースを作成する手順を紹介します。主に以下サイトの手順に従っております。  </p>
+<h2 id="構築方法について" data-numbered-heading><a href="#構築方法について" class="headerlink" title="構築方法について"></a><span class="heading-number">1.</span> 構築方法について</h2><p>ここでは新しく仮想ネットワークを作成し、その配下に各リソースを作成する手順を紹介します。主に以下サイトの手順に従っております。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-create-workspace-template?wt.mc_id=ignite2020_presentations&tabs=azpowershell#deploy-workspace-behind-a-virtual-network">仮想ネットワークの背後にワークスペースをデプロイする</a></li>
 </ul>
@@ -323,7 +323,7 @@
 <p><img src="https://docs.microsoft.com/ja-jp/azure/machine-learning/media/how-to-network-security-overview/secure-workspace-resources.png" width=500px align="left" border="1"><br clear="left"></p>
 </blockquote>
 <hr>
-<h2 id="利用上の留意点"><a href="#利用上の留意点" class="headerlink" title="利用上の留意点"></a>利用上の留意点</h2><p>ワークスペースの Private Link を有効化することで、パブリック インターネット経由のアクセスが制限され、仮想ネットワーク上のリソースからのみアクセスが可能になります。また、Mozilla Firefox を使用した場合には別の問題も報告されておりますので、Microsoft Edge または Google Chrome のご利用をお勧めいたします。  </p>
+<h2 id="利用上の留意点" data-numbered-heading><a href="#利用上の留意点" class="headerlink" title="利用上の留意点"></a><span class="heading-number">2.</span> 利用上の留意点</h2><p>ワークスペースの Private Link を有効化することで、パブリック インターネット経由のアクセスが制限され、仮想ネットワーク上のリソースからのみアクセスが可能になります。また、Mozilla Firefox を使用した場合には別の問題も報告されておりますので、Microsoft Edge または Google Chrome のご利用をお勧めいたします。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-configure-private-link?tabs=python">Azure Machine Learning ワークスペース用に Azure Private Link を構成する</a><blockquote>
 <p>重要<br>Azure Private Link は、ワークスペースの削除やコンピューティング リソースの管理などの Azure コントロール プレーン (管理操作) には影響しません。 たとえば、コンピューティング先の作成、更新、削除などです。 これらの操作は、通常どおりパブリック インターネット経由で実行されます。 Azure Machine Learning Studio を使用するなどのデータ プレーン操作、API (公開されたパイプラインを含む)、または SDK では、プライベート エンドポイントが使用されます。  </p>
@@ -332,7 +332,7 @@
 </li>
 </ul>
 <p>パブリック インターネット経由でアクセスした際に表示されるエラーメッセージを以下に紹介します。  </p>
-<h3 id="Studio-アクセスが失敗する場合"><a href="#Studio-アクセスが失敗する場合" class="headerlink" title="Studio アクセスが失敗する場合"></a>Studio アクセスが失敗する場合</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Studio-error.png" width=400px align="left" border="1"><br clear="left"> </p>
+<h3 id="Studio-アクセスが失敗する場合" data-numbered-heading><a href="#Studio-アクセスが失敗する場合" class="headerlink" title="Studio アクセスが失敗する場合"></a><span class="heading-number">2.1</span> Studio アクセスが失敗する場合</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Studio-error.png" width=400px align="left" border="1"><br clear="left"> </p>
 <p>NSG を使用してインターネット接続を制限している場合、仮想ネットワーク上のリソースからであっても Azure Machine Learning Studio へのアクセスが出来ない場合があります。下記サイトに記載されております通り、AzureFrontDoor.Frontend のサービス タグ宛の通信を許可する必要がある点についてご留意ください。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-enable-studio-virtual-network#access-the-studio-from-a-resource-inside-the-vnet">Azure 仮想ネットワークで Azure Machine Learning Studio を使用する #VNet 内のリソースから Studio にアクセスする</a>  <blockquote>
@@ -341,18 +341,18 @@
 </blockquote>
 </li>
 </ul>
-<h3 id="Home-メニュー-アクセス時のエラー"><a href="#Home-メニュー-アクセス時のエラー" class="headerlink" title="Home メニュー アクセス時のエラー"></a>Home メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Home-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
+<h3 id="Home-メニュー-アクセス時のエラー" data-numbered-heading><a href="#Home-メニュー-アクセス時のエラー" class="headerlink" title="Home メニュー アクセス時のエラー"></a><span class="heading-number">2.2</span> Home メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Home-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
 <blockquote>
 <p>REQUEST_SEND_ERROR: Your request for data wasn’t sent. Here are some things to try: Check your network and internet connection, make sure a proxy server is not blocking your connection, follow our guidelines if you’re using a private link, and check if you have AdBlock turned on.</p>
 </blockquote>
-<h3 id="Notebooks-メニュー-アクセス時のエラー"><a href="#Notebooks-メニュー-アクセス時のエラー" class="headerlink" title="Notebooks メニュー アクセス時のエラー"></a>Notebooks メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Notebooks-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
+<h3 id="Notebooks-メニュー-アクセス時のエラー" data-numbered-heading><a href="#Notebooks-メニュー-アクセス時のエラー" class="headerlink" title="Notebooks メニュー アクセス時のエラー"></a><span class="heading-number">2.3</span> Notebooks メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Notebooks-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
 <blockquote>
 <p>403: You are not authorized to access this resource. You are not authorized to access this resource.</p>
 </blockquote>
 <blockquote>
 <p>Request authorization to storage account failed. Storage account might be behind a VNET. Please go to the Compute tab, create a compute instance, and launch Jupyter or Jupyter Lab to use your files and notebooks.</p>
 </blockquote>
-<h3 id="Compute-メニュー-アクセス時のエラー"><a href="#Compute-メニュー-アクセス時のエラー" class="headerlink" title="Compute メニュー アクセス時のエラー"></a>Compute メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Compute-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
+<h3 id="Compute-メニュー-アクセス時のエラー" data-numbered-heading><a href="#Compute-メニュー-アクセス時のエラー" class="headerlink" title="Compute メニュー アクセス時のエラー"></a><span class="heading-number">2.4</span> Compute メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Compute-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
 <blockquote>
 <p>403: You are not authorized to access this resource. You are not authorized to access this resource.</p>
 </blockquote>
@@ -365,12 +365,12 @@
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-assign-roles">Azure Machine Learning ワークスペースへのアクセスの管理</a></li>
 </ul>
-<h3 id="カスタム-DNS-サーバーを使用している場合"><a href="#カスタム-DNS-サーバーを使用している場合" class="headerlink" title="カスタム DNS サーバーを使用している場合"></a>カスタム DNS サーバーを使用している場合</h3><p>仮想ネットワークにカスタム DNS サーバーを設定している場合、DNS 名前解決にプライベート IP アドレスが返されず、アクセスに失敗する可能性があります。下記の情報に従い必要な設定をご検討ください。  </p>
+<h3 id="カスタム-DNS-サーバーを使用している場合" data-numbered-heading><a href="#カスタム-DNS-サーバーを使用している場合" class="headerlink" title="カスタム DNS サーバーを使用している場合"></a><span class="heading-number">2.5</span> カスタム DNS サーバーを使用している場合</h3><p>仮想ネットワークにカスタム DNS サーバーを設定している場合、DNS 名前解決にプライベート IP アドレスが返されず、アクセスに失敗する可能性があります。下記の情報に従い必要な設定をご検討ください。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-custom-dns?tabs=azure-portal">カスタム DNS サーバーでワークスペースを使用する方法</a></li>
 </ul>
-<h3 id="ExpressRoute-や-Azure-VPN-経由でアクセスする場合"><a href="#ExpressRoute-や-Azure-VPN-経由でアクセスする場合" class="headerlink" title="ExpressRoute や Azure VPN 経由でアクセスする場合"></a>ExpressRoute や Azure VPN 経由でアクセスする場合</h3><p>オンプレミスのマシンから ExpressRoute や Azure VPN 経由でワークスペースにアクセスする場合、名前解決で参照先 DNS サーバーの設定に依存してパブリック IP アドレスが返却されてしまい、アクセスが失敗する可能性があります。上述のカスタム DNS サーバーの設定をオンプレミスの DNS サーバーを対象に実施いただくことをご検討ください。</p>
-<h3 id="Compute-Instance-作成時の留意点"><a href="#Compute-Instance-作成時の留意点" class="headerlink" title="Compute Instance 作成時の留意点"></a>Compute Instance 作成時の留意点</h3><p>ワークスペースで Private Link を有効にしている場合、Compute Instance および Compute Cluster は仮想ネットワーク上にしか作成できなくなります。この時、Compute Instance を作成すると仮想ネットワーク リソースのあるリソース グループ配下に、Load Balancer、Public IP Address、Network Security Group が作成されます。これらのリソースは Compute Instance に紐づいて作成されるため、別リソース グループに移動したり、作成時点で別のリソース グループを指定できない仕様になっております。  </p>
+<h3 id="ExpressRoute-や-Azure-VPN-経由でアクセスする場合" data-numbered-heading><a href="#ExpressRoute-や-Azure-VPN-経由でアクセスする場合" class="headerlink" title="ExpressRoute や Azure VPN 経由でアクセスする場合"></a><span class="heading-number">2.6</span> ExpressRoute や Azure VPN 経由でアクセスする場合</h3><p>オンプレミスのマシンから ExpressRoute や Azure VPN 経由でワークスペースにアクセスする場合、名前解決で参照先 DNS サーバーの設定に依存してパブリック IP アドレスが返却されてしまい、アクセスが失敗する可能性があります。上述のカスタム DNS サーバーの設定をオンプレミスの DNS サーバーを対象に実施いただくことをご検討ください。</p>
+<h3 id="Compute-Instance-作成時の留意点" data-numbered-heading><a href="#Compute-Instance-作成時の留意点" class="headerlink" title="Compute Instance 作成時の留意点"></a><span class="heading-number">2.7</span> Compute Instance 作成時の留意点</h3><p>ワークスペースで Private Link を有効にしている場合、Compute Instance および Compute Cluster は仮想ネットワーク上にしか作成できなくなります。この時、Compute Instance を作成すると仮想ネットワーク リソースのあるリソース グループ配下に、Load Balancer、Public IP Address、Network Security Group が作成されます。これらのリソースは Compute Instance に紐づいて作成されるため、別リソース グループに移動したり、作成時点で別のリソース グループを指定できない仕様になっております。  </p>
 <p>リソース グループ単位での管理を行う必要がある場合、仮想ネットワークを Azure Machine Learning ワークスペースと同じリソース グループに作成いただく必要がございますこと、予めご留意願います。  </p>
 <blockquote>
 <p><font color="#FF0000">当該仕様変更リクエストを下記フィードバック サイトにて投稿しております。投票数が多いものから追加を検討される傾向にありますので、必要に応じてご投票およびコメントの追加にご協力いただけますと幸いです。</font>  </p>

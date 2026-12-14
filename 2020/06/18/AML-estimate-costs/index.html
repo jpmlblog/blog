@@ -146,7 +146,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:27:02.471Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -202,7 +202,7 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>Azure Machine Learning のコスト見積もりについて、参考となる情報を紹介します。</p>
+      <p>Azure Machine Learning のコスト見積もりについて、参考となる情報を紹介します。</p>
 <span id="more"></span>
 <br>
 
@@ -213,10 +213,10 @@
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-manage-optimize-cost">Azure Machine Learning のコストを管理して最適化する</a></li>
 </ul>
 <hr>
-<h2 id="コスト見積もり例について"><a href="#コスト見積もり例について" class="headerlink" title="コスト見積もり例について"></a>コスト見積もり例について</h2><p>Azure Machine Learning のワークスペース自体には課金は発生しません。ワークスペースで作成したリソースに課金が発生します。  </p>
+<h2 id="コスト見積もり例について" data-numbered-heading><a href="#コスト見積もり例について" class="headerlink" title="コスト見積もり例について"></a><span class="heading-number">1.</span> コスト見積もり例について</h2><p>Azure Machine Learning のワークスペース自体には課金は発生しません。ワークスペースで作成したリソースに課金が発生します。  </p>
 <p>例えば、開発環境として使用する Azure Machine Learning コンピューティング インスタンスや、トレーニングの実行環境として使用する Azure Machine Learning コンピューティング クラスターは、稼働時間分が課金対象となります。また、作成したモデルをデプロイした場合、デプロイ先のサービスについても比較的大きな課金が発生します。参考に見積もり例を後述に紹介します。  </p>
 <p>※ ご利用方法によって試算より誤差が生じる場合がありますので、予めご留意ください。</p>
-<h3 id="コンピューティング-インスタンス"><a href="#コンピューティング-インスタンス" class="headerlink" title="コンピューティング インスタンス"></a>コンピューティング インスタンス</h3><p>開発環境として Azure Machine Learning コンピューティング インスタンス (東日本リージョン、STANDARD_DS3_V2) を 1 日 10 時間起動し、30 日間使用する場合の月額  </p>
+<h3 id="コンピューティング-インスタンス" data-numbered-heading><a href="#コンピューティング-インスタンス" class="headerlink" title="コンピューティング インスタンス"></a><span class="heading-number">1.1</span> コンピューティング インスタンス</h3><p>開発環境として Azure Machine Learning コンピューティング インスタンス (東日本リージョン、STANDARD_DS3_V2) を 1 日 10 時間起動し、30 日間使用する場合の月額  </p>
 <p><font color="#FF0000"><strong>注意</strong><br>VM としての料金に加えて、下記 3 つのサービスに対して課金が発生いたします。これらの課金はコンピューティング インスタンスを停止していても継続されます。これらのサブ リソースが作成される理由については、”サブ リソースについて” セクションをご参照ください。  </p>
 <p>例 (東日本リージョン):  </p>
 <ul>
@@ -234,7 +234,7 @@
 <ul>
 <li>参考サイト<br><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-compute-target#supported-vm-series-and-sizes">サポートされている VM シリーズおよびサイズ</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/machine-learning/">Azure Machine Learning の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/load-balancer/">負荷分散 の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/ip-addresses/">IP アドレス の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/managed-disks/">Managed Disks の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/calculator/?service=machine-learning-service">料金計算ツール (+Azure Machine Learning)</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/virtual-machines/linux/">Linux Virtual Machines の料金</a></li>
 </ul>
-<h3 id="コンピューティング-クラスター"><a href="#コンピューティング-クラスター" class="headerlink" title="コンピューティング クラスター"></a>コンピューティング クラスター</h3><p>トレーニング ターゲットとして Azure Machine Learning コンピューティング クラスター (東日本リージョン、STANDARD_DS3_V2) を最小 0 ノード、最大 2 ノードで作成し、2 ノードで 1 日 4 時間、30 日間使用する場合の月額  </p>
+<h3 id="コンピューティング-クラスター" data-numbered-heading><a href="#コンピューティング-クラスター" class="headerlink" title="コンピューティング クラスター"></a><span class="heading-number">1.2</span> コンピューティング クラスター</h3><p>トレーニング ターゲットとして Azure Machine Learning コンピューティング クラスター (東日本リージョン、STANDARD_DS3_V2) を最小 0 ノード、最大 2 ノードで作成し、2 ノードで 1 日 4 時間、30 日間使用する場合の月額  </p>
 <p><font color="#FF0000"><strong>注意:</strong><br>VM としての料金に加えて、下記 3 つのサービスに対して課金が発生いたします。環境情報を維持しないといけないコンピューティング インスタンスとは異なり、停止している場合 (起動しているノード数が 0 の場合) には割り当てが完全に解除されるため、課金は停止します。これらのサブ リソースが作成される理由については、”サブ リソースについて” セクションをご参照ください。    </p>
 <p>例 (東日本リージョン):  </p>
 <ul>
@@ -250,7 +250,7 @@
 <ul>
 <li>参考サイト<br><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-compute-target#supported-vm-series-and-sizes">サポートされている VM シリーズおよびサイズ</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/machine-learning/">Azure Machine Learning の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/batch/">Batch の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/load-balancer/">負荷分散 の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/ip-addresses/">IP アドレス の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/managed-disks/">Managed Disks の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/calculator/?service=machine-learning-service">料金計算ツール (+Azure Machine Learning)</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/virtual-machines/linux/">Linux Virtual Machines の料金</a></li>
 </ul>
-<h3 id="推論クラスター-Azure-Kubernetes-Service-AKS"><a href="#推論クラスター-Azure-Kubernetes-Service-AKS" class="headerlink" title="推論クラスター (Azure Kubernetes Service, AKS)"></a>推論クラスター (Azure Kubernetes Service, AKS)</h3><p>推論用クラスターとして Azure Kubernetes Service の仮想マシン (東日本リージョン、STANDARD_DS12_V2) を 3 ノードで作成し、30 日間使用する場合の月額  </p>
+<h3 id="推論クラスター-Azure-Kubernetes-Service-AKS" data-numbered-heading><a href="#推論クラスター-Azure-Kubernetes-Service-AKS" class="headerlink" title="推論クラスター (Azure Kubernetes Service, AKS)"></a><span class="heading-number">1.3</span> 推論クラスター (Azure Kubernetes Service, AKS)</h3><p>推論用クラスターとして Azure Kubernetes Service の仮想マシン (東日本リージョン、STANDARD_DS12_V2) を 3 ノードで作成し、30 日間使用する場合の月額  </p>
 <blockquote>
 <p>注意:<br>コア数合計を 12 以上で作成する必要があります。  </p>
 </blockquote>
@@ -258,7 +258,7 @@
 <ul>
 <li>参考サイト<br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/kubernetes-service/">Azure Kubernetes Service (AKS) の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/calculator/?service=kubernetes-service">料金計算ツール (+Azure Kubernetes Service)</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/virtual-machines/linux/">Linux Virtual Machines の料金</a></li>
 </ul>
-<h3 id="Azure-Container-Instance-ACI"><a href="#Azure-Container-Instance-ACI" class="headerlink" title="Azure Container Instance (ACI)"></a>Azure Container Instance (ACI)</h3><p>モデルを Azure Container Instance (vCPU 1、メモリ 1 GiB) にデプロイし、30 日間使用する場合の月額  </p>
+<h3 id="Azure-Container-Instance-ACI" data-numbered-heading><a href="#Azure-Container-Instance-ACI" class="headerlink" title="Azure Container Instance (ACI)"></a><span class="heading-number">1.4</span> Azure Container Instance (ACI)</h3><p>モデルを Azure Container Instance (vCPU 1、メモリ 1 GiB) にデプロイし、30 日間使用する場合の月額  </p>
 <blockquote>
 <p>注意:<br>Azure Machine Learning で ACI にモデルをデプロイする場合、指定したコンテナーに加えて azureml-fe-aci (それぞれ vCPU 0.1、メモリ 0.5 GiB) が作成されます。また、vCPU は小数点第一位で切り上げされて計上されます。また、メモリは小数点第二位で切り上げされて計上されます。  </p>
 </blockquote>
@@ -269,7 +269,7 @@
 <li>参考サイト<br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/container-instances/">Container Instances の価格</a><br><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/calculator/?service=container-instances">料金計算ツール (+Container Instance)</a></li>
 </ul>
 <hr>
-<h2 id="見積もりが難しいコストについて"><a href="#見積もりが難しいコストについて" class="headerlink" title="見積もりが難しいコストについて"></a>見積もりが難しいコストについて</h2><p>上記に加えて以下リソースの課金が発生いたします。これらはご利用方法によって金額が大きく異なりますため、試算を含めた見積もりを例示することができません。一般的に上述の料金と比較して数パーセント程度の小さい金額となりますため、一定期間ご利用いただいた後、実際の課金額を基に見積もることをお勧めします。  </p>
+<h2 id="見積もりが難しいコストについて" data-numbered-heading><a href="#見積もりが難しいコストについて" class="headerlink" title="見積もりが難しいコストについて"></a><span class="heading-number">2.</span> 見積もりが難しいコストについて</h2><p>上記に加えて以下リソースの課金が発生いたします。これらはご利用方法によって金額が大きく異なりますため、試算を含めた見積もりを例示することができません。一般的に上述の料金と比較して数パーセント程度の小さい金額となりますため、一定期間ご利用いただいた後、実際の課金額を基に見積もることをお勧めします。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/container-registry/">Azure Container Registry Basic アカウント</a>  </li>
 <li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/details/storage/blobs/">Azure ブロック BLOB Storage (汎用 v2)</a>  </li>
@@ -281,7 +281,7 @@
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-network-security-overview">仮想ネットワークの分離とプライバシーの概要</a></li>
 </ul>
 <hr>
-<h2 id="サブ-リソースについて"><a href="#サブ-リソースについて" class="headerlink" title="サブ リソースについて"></a>サブ リソースについて</h2><p>コンピューティング インスタンスおよびコンピューティング クラスターを作成すると、VM の料金に加えてネットワークに関連したリソースが併せて作成されます。これらは作成されたノードとの通信を維持するために使用され、課金の対象になります。  </p>
+<h2 id="サブ-リソースについて" data-numbered-heading><a href="#サブ-リソースについて" class="headerlink" title="サブ リソースについて"></a><span class="heading-number">3.</span> サブ リソースについて</h2><p>コンピューティング インスタンスおよびコンピューティング クラスターを作成すると、VM の料金に加えてネットワークに関連したリソースが併せて作成されます。これらは作成されたノードとの通信を維持するために使用され、課金の対象になります。  </p>
 <p>参考: <a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-workspace#sub-resources">サブ リソース</a></p>
 <blockquote>
 <p>これらのサブ リソースは、AML ワークスペースで作成される主要なリソースです。</p>
@@ -304,7 +304,7 @@
 <p>VM はそれぞれ、実行している時間ごとに課金されます。 コストは VM の仕様によって異なります。 実行中であっても、データセットに対してアクティブに動作していない VM については、ロード バランサー経由で課金されます。 コンピューティング インスタンスごとに、1 日あたり 1 つのロード バランサーに対して請求が発生します。 コンピューティング クラスターの 50 ノードごとに、1 つの Standard ロード バランサーが課金されます。 ロード バランサーあたりの課金額は 1 日あたり約 0.33 ドルです。 停止しているコンピューティング インスタンスとコンピューティング クラスターに対してロード バランサーのコストが発生するのを回避するには、コンピューティング リソースを削除します。 サブスクリプションごと、およびリージョンごとに 1 つの仮想ネットワークが課金されます。 仮想ネットワークは、複数のリージョンまたはサブスクリプションにまたがることはできません。 vNet 設定内でプライベート エンドポイントを設定しても、料金が発生することがあります。 帯域幅は使用量に基づいて課金されます。転送データが多いほど、料金は高くなります。</p>
 </blockquote>
 <hr>
-<h2 id="ワークスペース削除"><a href="#ワークスペース削除" class="headerlink" title="ワークスペース削除"></a>ワークスペース削除</h2><p>Azure ポータルまたは Azure CLI で Azure Machine Learning ワークスペースを削除した後も、次のリソースは引き続き存在します。これらは削除されるまでコストが発生し続けます。  </p>
+<h2 id="ワークスペース削除" data-numbered-heading><a href="#ワークスペース削除" class="headerlink" title="ワークスペース削除"></a><span class="heading-number">4.</span> ワークスペース削除</h2><p>Azure ポータルまたは Azure CLI で Azure Machine Learning ワークスペースを削除した後も、次のリソースは引き続き存在します。これらは削除されるまでコストが発生し続けます。  </p>
 <ul>
 <li>Azure Container Registry</li>
 <li>Azure Storage Account</li>
@@ -319,10 +319,10 @@
 <li>参考サイト<br><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-plan-manage-cost#costs-might-accrue-after-resource-deletion">リソースの削除後にコストが発生する可能性がある</a><br><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/concept-workspace#associated-resources">関連するリソース</a></li>
 </ul>
 <hr>
-<h2 id="サービスの価格に関する問い合わせ"><a href="#サービスの価格に関する問い合わせ" class="headerlink" title="サービスの価格に関する問い合わせ"></a>サービスの価格に関する問い合わせ</h2><p>各サービスの価格に関するご質問 (Azure Machine Learning で発生する費用の内訳を知りたい、または発生したコストがどのリソースで消費しているか、など) は、弊社課金サポートで承っております。以下の画像を参考に、サポート リクエストを発行いただきお問い合わせください。  </p>
+<h2 id="サービスの価格に関する問い合わせ" data-numbered-heading><a href="#サービスの価格に関する問い合わせ" class="headerlink" title="サービスの価格に関する問い合わせ"></a><span class="heading-number">5.</span> サービスの価格に関する問い合わせ</h2><p>各サービスの価格に関するご質問 (Azure Machine Learning で発生する費用の内訳を知りたい、または発生したコストがどのリソースで消費しているか、など) は、弊社課金サポートで承っております。以下の画像を参考に、サポート リクエストを発行いただきお問い合わせください。  </p>
 <p><img src="https://jpmlblog.github.io/images/AML-estimate-costs/support-request-for-billing.png" width=600px align="left"><br clear="left"></p>
 <hr>
-<h2 id="見積もりの依頼について"><a href="#見積もりの依頼について" class="headerlink" title="見積もりの依頼について"></a>見積もりの依頼について</h2><p>貴社ご利用方法における見積もりの回答が必要な場合、営業担当のタスクとして対応させていただいております。下記サイトを参考によりご依頼ください。  </p>
+<h2 id="見積もりの依頼について" data-numbered-heading><a href="#見積もりの依頼について" class="headerlink" title="見積もりの依頼について"></a><span class="heading-number">6.</span> 見積もりの依頼について</h2><p>貴社ご利用方法における見積もりの回答が必要な場合、営業担当のタスクとして対応させていただいております。下記サイトを参考によりご依頼ください。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/pricing/contact-sales/">Azure 価格について 1 対 1 でのガイダンスを受ける</a></li>
 <li><a target="_blank" rel="noopener" href="https://azure.microsoft.com/ja-jp/overview/sales-number/">Azure 営業担当者に問い合わせる</a></li>

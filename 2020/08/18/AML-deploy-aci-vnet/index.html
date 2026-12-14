@@ -155,7 +155,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:27:02.471Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -211,7 +211,7 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>モデルを仮想ネットワーク上の ACI にデプロイする方法について紹介します。  </p>
+      <p>モデルを仮想ネットワーク上の ACI にデプロイする方法について紹介します。  </p>
 <p>Azure Machine Learning に仮想ネットワーク (Azure Virtual Network: VNET) を使用することで、機械学習のライフサイクルをセキュリティで保護することが可能になります。例えば、ACI を仮想ネットワークに置くことで、Web エンドポイントをパブリック インターネットから保護することができます。  </p>
 <span id="more"></span>
 <br>
@@ -227,7 +227,7 @@
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-secure-inferencing-vnet?tabs=python#azure-container-instances">仮想ネットワークを使用して Azure Machine Learning 推論環境をセキュリティで保護する #Azure Container Instances</a></li>
 </ul>
 <hr>
-<h2 id="仮想ネットワークの作成例"><a href="#仮想ネットワークの作成例" class="headerlink" title="仮想ネットワークの作成例"></a>仮想ネットワークの作成例</h2><p>新たに仮想ネットワークを作成する際には、以下<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-deploy-azure-container-instance#limitations">制限事項</a>  について予めご留意ください。  </p>
+<h2 id="仮想ネットワークの作成例" data-numbered-heading><a href="#仮想ネットワークの作成例" class="headerlink" title="仮想ネットワークの作成例"></a><span class="heading-number">1.</span> 仮想ネットワークの作成例</h2><p>新たに仮想ネットワークを作成する際には、以下<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-deploy-azure-container-instance#limitations">制限事項</a>  について予めご留意ください。  </p>
 <blockquote>
 <p>Azure Machine Learning ワークスペースがプライベート エンドポイントで構成されている場合、VNet でのAzure Container Instances へのデプロイはサポートされていません。 代わりに、ネットワークの分離とマネージド オンライン エンドポイントを使用することを検討してください。  </p>
 </blockquote>
@@ -244,7 +244,7 @@
 <br>  
 
 <hr>
-<h2 id="サブネットの作成例"><a href="#サブネットの作成例" class="headerlink" title="サブネットの作成例"></a>サブネットの作成例</h2><p>作成した仮想ネットワークにサブネットを作成します。「<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/virtual-network/manage-subnet-delegation#delegate-a-subnet-to-an-azure-service">サブネットの委任を追加または削除する - サブネットを Azure サービスに委任する</a>」 の手順に従って進めます。  </p>
+<h2 id="サブネットの作成例" data-numbered-heading><a href="#サブネットの作成例" class="headerlink" title="サブネットの作成例"></a><span class="heading-number">2.</span> サブネットの作成例</h2><p>作成した仮想ネットワークにサブネットを作成します。「<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/virtual-network/manage-subnet-delegation#delegate-a-subnet-to-an-azure-service">サブネットの委任を追加または削除する - サブネットを Azure サービスに委任する</a>」 の手順に従って進めます。  </p>
 <ul>
 <li><p>サブネットの作成例です。名前、アドレス範囲は任意です。サブネットの委任に <code>Microsoft.ContainerInstance/containerGroups</code> を指定します。  </p>
  <img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-subnet1.png" width=250px></li>
@@ -254,7 +254,7 @@
 <br>
 
 <hr>
-<h2 id="仮想ネットワークへのモデル-デプロイ例"><a href="#仮想ネットワークへのモデル-デプロイ例" class="headerlink" title="仮想ネットワークへのモデル デプロイ例"></a>仮想ネットワークへのモデル デプロイ例</h2><p>SDK を使用して作成する必要があります。<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/python/api/azureml-core/azureml.core.webservice.aci.aciwebservice?view=azure-ml-py#deploy-configuration-cpu-cores-none--memory-gb-none--tags-none--properties-none--description-none--location-none--auth-enabled-none--ssl-enabled-none--enable-app-insights-none--ssl-cert-pem-file-none--ssl-key-pem-file-none--ssl-cname-none--dns-name-label-none--primary-key-none--secondary-key-none--collect-model-data-none--cmk-vault-base-url-none--cmk-key-name-none--cmk-key-version-none--vnet-name-none--subnet-name-none-">AciWebservice.deploy_configuration()</a> 関数の引数 vnet_name、subnet_name に作成した仮想ネットワークとサブネットを指定して deployment_config を作成し、<a target="_blank" rel="noopener" href="https://docs.microsoft.com/en-us/python/api/azureml-core/azureml.core.model.model?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false-">Model.deploy()</a> に指定して実行します。具体的な手順は以下を参照ください。  </p>
+<h2 id="仮想ネットワークへのモデル-デプロイ例" data-numbered-heading><a href="#仮想ネットワークへのモデル-デプロイ例" class="headerlink" title="仮想ネットワークへのモデル デプロイ例"></a><span class="heading-number">3.</span> 仮想ネットワークへのモデル デプロイ例</h2><p>SDK を使用して作成する必要があります。<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/python/api/azureml-core/azureml.core.webservice.aci.aciwebservice?view=azure-ml-py#deploy-configuration-cpu-cores-none--memory-gb-none--tags-none--properties-none--description-none--location-none--auth-enabled-none--ssl-enabled-none--enable-app-insights-none--ssl-cert-pem-file-none--ssl-key-pem-file-none--ssl-cname-none--dns-name-label-none--primary-key-none--secondary-key-none--collect-model-data-none--cmk-vault-base-url-none--cmk-key-name-none--cmk-key-version-none--vnet-name-none--subnet-name-none-">AciWebservice.deploy_configuration()</a> 関数の引数 vnet_name、subnet_name に作成した仮想ネットワークとサブネットを指定して deployment_config を作成し、<a target="_blank" rel="noopener" href="https://docs.microsoft.com/en-us/python/api/azureml-core/azureml.core.model.model?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false-">Model.deploy()</a> に指定して実行します。具体的な手順は以下を参照ください。  </p>
 <ul>
 <li><p><a target="_blank" rel="noopener" href="https://docs.microsoft.com/en-us/python/api/azureml-core/azureml.core.model.model?view=azure-ml-py#deploy-workspace--name--models--inference-config-none--deployment-config-none--deployment-target-none--overwrite-false-">Model.deploy()</a> の実行には models や inference_config を事前に設定している必要があります。以下に、モデル ファイル model.pkl、Conda 依存関係ファイル myenv.yml、エントリ スクリプト ファイル score.py を基にして、それぞれ設定するコード スニペットを紹介します。    </p>
  <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> azureml.core <span class="keyword">import</span> Workspace</span><br><span class="line"><span class="keyword">from</span> azureml.core <span class="keyword">import</span> Environment</span><br><span class="line"><span class="keyword">from</span> azureml.core.model <span class="keyword">import</span> Model</span><br><span class="line"><span class="keyword">from</span> azureml.core.model <span class="keyword">import</span> InferenceConfig</span><br><span class="line"></span><br><span class="line">ws = Workspace.from_config()</span><br><span class="line">model = Model.register(model_path=<span class="string">&quot;model.pkl&quot;</span>,</span><br><span class="line">                       model_name=<span class="string">&quot;mymodel&quot;</span>,</span><br><span class="line">                       workspace=ws)</span><br><span class="line">env = Environment.from_conda_specification(name=<span class="string">&#x27;myenv&#x27;</span>, file_path=<span class="string">&#x27;myenv.yml&#x27;</span>)</span><br><span class="line">inference_config = InferenceConfig(entry_script=<span class="string">&quot;score.py&quot;</span>, environment=env)</span><br></pre></td></tr></table></figure>
@@ -267,7 +267,7 @@
 <br>
 
 <hr>
-<h2 id="参考-Web-サービスの動作確認例"><a href="#参考-Web-サービスの動作確認例" class="headerlink" title="参考: Web サービスの動作確認例"></a>参考: Web サービスの動作確認例</h2><p>Web サービスと同じ仮想ネットワーク上にあるコンピュート インスタンスから Web リクエストを実行する方法を紹介します。まず、<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-enable-virtual-network#compute-clusters--instances">こちらのサイト</a> を参照し、ネットワーク セキュリティ グループ (NSG) を作成します。下記画像ではリージョンの指定を省略しています。  </p>
+<h2 id="参考-Web-サービスの動作確認例" data-numbered-heading><a href="#参考-Web-サービスの動作確認例" class="headerlink" title="参考: Web サービスの動作確認例"></a><span class="heading-number">4.</span> 参考: Web サービスの動作確認例</h2><p>Web サービスと同じ仮想ネットワーク上にあるコンピュート インスタンスから Web リクエストを実行する方法を紹介します。まず、<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-enable-virtual-network#compute-clusters--instances">こちらのサイト</a> を参照し、ネットワーク セキュリティ グループ (NSG) を作成します。下記画像ではリージョンの指定を省略しています。  </p>
 <img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-nsg.png" width=800px>  
 
 <p>作成した NSG を amlvnet1 の default サブネットに設定します。  </p>

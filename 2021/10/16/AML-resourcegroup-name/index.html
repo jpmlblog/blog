@@ -146,7 +146,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-14T07:27:02.471Z",
+  "generated": "2026-12-14T07:34:30.149Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "items": [
     {
@@ -202,12 +202,12 @@
 	
 	<section class="article typo">
   	<div class="article-entry" itemprop="articleBody">
-    	<p>リソースグループ名に日本語 (例: 機械学習用リソースグループ) など 2 バイト文字が含まれる場合、当該リソースグループに Azure Machine Learning ワークスペースを作るといくつかの管理操作がエラーとなる場合がございます。これらの事例と、推奨する設定をお纏めいたします。 </p>
+      <p>リソースグループ名に日本語 (例: 機械学習用リソースグループ) など 2 バイト文字が含まれる場合、当該リソースグループに Azure Machine Learning ワークスペースを作るといくつかの管理操作がエラーとなる場合がございます。これらの事例と、推奨する設定をお纏めいたします。 </p>
 <span id="more"></span>
 <br>
 
 <hr>
-<h2 id="確認できている事象について"><a href="#確認できている事象について" class="headerlink" title="確認できている事象について"></a>確認できている事象について</h2><p>日本語を含んだ名前のリソースグループを使用する場合、コントロール プレーン操作 (管理操作) や一部の UI 機能の実行がエラーとなることを確認しております。これは、操作の実行時に行われる認証処理など内部通信において、日本語を含むリソース ID を正しく認識できないことに起因して発生いたします。  </p>
+<h2 id="確認できている事象について" data-numbered-heading><a href="#確認できている事象について" class="headerlink" title="確認できている事象について"></a><span class="heading-number">1.</span> 確認できている事象について</h2><p>日本語を含んだ名前のリソースグループを使用する場合、コントロール プレーン操作 (管理操作) や一部の UI 機能の実行がエラーとなることを確認しております。これは、操作の実行時に行われる認証処理など内部通信において、日本語を含むリソース ID を正しく認識できないことに起因して発生いたします。  </p>
 <p>現在 (2021&#x2F;11&#x2F;08)、確認できている事象は以下の通りです。  </p>
 <ul>
 <li><del>自動機械学習の DNN オプションを使用できない</del> (※ 2021&#x2F;10&#x2F;19 修正済み)  </li>
@@ -216,7 +216,7 @@
 </ul>
 <p>また、ノートブックで Python コードを実行する際、こうしたリソース ID が使用されるような処理においても失敗する可能性がございます。オープンソースのモジュールで日本語など 2 バイト文字に対応していない場合、弊社にて修正および回避策を提示できない場合もございます。</p>
 <hr>
-<h2 id="推奨する設定について"><a href="#推奨する設定について" class="headerlink" title="推奨する設定について"></a>推奨する設定について</h2><p>Azure Machine Learning サービスに閉じた機能であれば修正リクエストをいただくことで適宜対処を検討させていただくことは可能ですが、対処の完了まで時間がかかる場合があり、また別のサービスとの連携を含む機能では修正が困難となる可能性もございます。<br>上記を踏まえまして、リソースグループ名は <strong>「英数字およびハイフンのみ」</strong> としていただくことを強く推奨いたします。  </p>
+<h2 id="推奨する設定について" data-numbered-heading><a href="#推奨する設定について" class="headerlink" title="推奨する設定について"></a><span class="heading-number">2.</span> 推奨する設定について</h2><p>Azure Machine Learning サービスに閉じた機能であれば修正リクエストをいただくことで適宜対処を検討させていただくことは可能ですが、対処の完了まで時間がかかる場合があり、また別のサービスとの連携を含む機能では修正が困難となる可能性もございます。<br>上記を踏まえまして、リソースグループ名は <strong>「英数字およびハイフンのみ」</strong> としていただくことを強く推奨いたします。  </p>
 <p>※ ワークスペースおよびコンピューティング リソースに関する名前付け制限は以下をご参照ください。</p>
 <p><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/azure-resource-manager/management/resource-name-rules#microsoftmachinelearningservices">Azure リソースの名前付け規則と制限事項 #Microsoft.MachineLearningServices</a>  </p>
 <blockquote>
