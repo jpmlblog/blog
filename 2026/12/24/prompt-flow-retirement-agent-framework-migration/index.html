@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  <title>プロンプト フローの廃止（2027 年 4 月 20 日）と Microsoft Agent Framework への移行について | Japan Machine Learning Support Blog</title>
+  <meta name="description" content="" />
+  <meta name="keywords" content="" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="https://jpmlblog.github.io/blog/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="120x120" href="https://jpmlblog.github.io/blog/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://jpmlblog.github.io/blog/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://jpmlblog.github.io/blog/favicon/favicon-16x16.png">
+  <link rel="manifest" href="https://jpmlblog.github.io/blog/favicon/site.webmanifest">
+  <link rel="mask-icon" href="https://jpmlblog.github.io/blog/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="alternate" href="/blog/atom.xml" title="Japan Machine Learning Support Blog" type="application/atom+xml">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="こんにちは、Azure Machine Learning サポート チームの望月です。 この記事では、Azure Machine Learning と Microsoft Foundry のプロンプト フローについて、廃止への対応と移行の進め方を整理します。  対象期間：本記事は、プロンプト フローの廃止日（2027 年 4 月 20 日）までの移行を対象とします。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="プロンプト フローの廃止（2027 年 4 月 20 日）と Microsoft Agent Framework への移行について">
+<meta property="og:url" content="https://jpmlblog.github.io/blog/2026/12/24/prompt-flow-retirement-agent-framework-migration/index.html">
+<meta property="og:site_name" content="Japan Machine Learning Support Blog">
+<meta property="og:description" content="こんにちは、Azure Machine Learning サポート チームの望月です。 この記事では、Azure Machine Learning と Microsoft Foundry のプロンプト フローについて、廃止への対応と移行の進め方を整理します。  対象期間：本記事は、プロンプト フローの廃止日（2027 年 4 月 20 日）までの移行を対象とします。">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-24T03:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-25T06:44:23.445Z">
+<meta property="article:author" content="jpmlblog">
+<meta property="article:tag" content="Azure Machine Learning">
+<meta property="article:tag" content="Microsoft Foundry">
+<meta property="article:tag" content="プロンプト フロー">
+<meta property="article:tag" content="Microsoft Agent Framework">
+<meta name="twitter:card" content="summary">
+    
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
+  
+<link rel="stylesheet" href="/blog/style.css">
+
+<link rel="stylesheet" href="/blog/security-assets/security.css">
+
+  <script>
+    function setLoadingBarProgress(num) {
+      document.getElementById('loading-bar').style.width=num+"%";
+    }
+  </script>
+  <meta name="google-site-verification" content="pWQqMJ7gh1mrMlGHKKrGh0r1IqaWrJc1dWnZowSZW-c" />
+<meta name="generator" content="Hexo 5.4.2"></head>
+
+<body>
+  <div id="loading-bar-wrapper">
+  <div id="loading-bar"></div>
+</div>
+
+
+  <script>setLoadingBarProgress(20)</script> 
+  <header class="l_header">
+	<div class='wrapper'>
+		<div class="nav-main container container--flex">
+			<a class="logo flat-box" href='/blog/' >
+				Japan Machine Learning Support Blog
+			</a>
+			<div class='menu'>
+				<ul class='h-list'>
+					
+						<li>
+							<a class='flat-box nav-home' href='/blog/'>
+								Home
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-archives' href='/blog/archives'>
+								Archives
+							</a>
+						</li>
+					
+						<li>
+							<a class='flat-box nav-security' target="_blank" rel="noopener" href='https://jpaiblog.github.io/blog/security/'>
+								Security Updates
+							</a>
+						</li>
+					
+				</ul>
+				<div class='underline'></div>
+			</div>
+			
+				<div class="m_search">
+					<form name="searchform" class="form u-search-form">
+						<input type="text" class="input u-search-input" placeholder="Search" />
+						<span class="icon icon-search"></span>
+					</form>
+				</div>
+			
+			<ul class='switcher h-list'>
+				
+					<li class='s-search'><a href='javascript:void(0)'><span class="icon icon-search flat-box"></span></a></li>
+				
+				<li class='s-menu'><a href='javascript:void(0)'><span class="icon icon-menu flat-box"></span></a></li>
+			</ul>
+		</div>
+		
+		<div class='nav-sub container container--flex'>
+			<a class="logo" class="flat-box" href='javascript:void(0)'>
+				Word of Forks
+			</a>
+
+			<ul class='switcher h-list'>
+				<li class='s-comment'><a href='javascript:void(0)'><span class="icon icon-chat_bubble_outline flat-box"></span></a></li>
+				<li class='s-top'><a href='javascript:void(0)'><span class="icon icon-arrow_upward flat-box"></span></a></li>
+				<li class='s-toc'><a href='javascript:void(0)'><span class="icon icon-format_list_numbered flat-box"></span></a></li>
+			</ul>
+		</div>
+	</div>
+</header>
+<aside class="menu-phone">
+	<nav>
+		
+			<a href="/blog/" class="nav-home nav">
+				Home
+			</a>
+		
+			<a href="/blog/archives" class="nav-archives nav">
+				Archives
+			</a>
+		
+			<a target="_blank" rel="noopener" href="https://jpaiblog.github.io/blog/security/" class="nav-security nav">
+				Security Updates
+			</a>
+		
+	</nav>
+</aside>
+<aside id="security-banner" class="security-banner" role="region" aria-label="Azure AI セキュリティ情報" hidden>
+  <div class="security-banner-inner">
+    <div class="security-banner-main">
+      <strong data-security-title></strong>
+      <p class="security-summary" data-security-summary></p>
+    </div>
+    <nav aria-label="セキュリティ情報のリンク">
+      <a data-security-read>最新号を読む →</a>
+      <a target="_blank" rel="noopener" href="https://jpaiblog.github.io/blog/security/" data-security-index>一覧</a>
+      <a target="_blank" rel="noopener" href="https://jpaiblog.github.io/blog/en/security/" data-security-language="en" data-security-toggle lang="en" hreflang="en">English</a>
+    </nav>
+    <button type="button" aria-label="閉じる" data-security-close>×</button>
+    <div class="security-guide" data-security-guide hidden></div>
+  </div>
+</aside>
+<script type="application/json" id="security-feed">{
+  "generated": "2026-12-25T06:45:33.308Z",
+  "indexUrl": "https://jpaiblog.github.io/blog/security/",
+  "indexUrls": {
+    "ja": "https://jpaiblog.github.io/blog/security/",
+    "en": "https://jpaiblog.github.io/blog/en/security/"
+  },
+  "labels": {
+    "ja": {
+      "title": "Azure AI セキュリティ情報",
+      "subscribe": "セキュリティ情報を RSS で購読",
+      "intro": "Azure OpenAI・Microsoft Foundry・Azure AI Search・Azure Machine Learning をお使いの方向けのセキュリティ情報です。",
+      "emergency": "臨時のお知らせ",
+      "latest": "最新号",
+      "guides": "実践ガイド（常設）",
+      "backnumbers": "バックナンバー（過去 3 か月）",
+      "read": "読む →",
+      "readLatest": "最新号を読む →",
+      "readDetails": "詳細を読む →",
+      "list": "一覧",
+      "close": "閉じる",
+      "urgent": "緊急：",
+      "newGuide": "新着ガイド：",
+      "languages": "表示言語",
+      "links": "セキュリティ情報のリンク",
+      "empty": "現在掲載中の定期号はありません。",
+      "reviewed": "最終確認日：",
+      "reviewCycle": "（6 か月ごとに見直し）",
+      "published": "公開日：",
+      "period": "対象期間：",
+      "asOf": "この号の内容は公開日時点の情報です。",
+      "expired": "この号は掲載期間を過ぎています。",
+      "expiredDetail": "内容が古くなっている可能性があります。最新の情報は一覧をご覧ください。",
+      "retention": "掲載から 3 か月（90 日）を過ぎた号は一覧から外しています。最新の情報はこちらをご確認ください：",
+      "msrc": "MSRC のセキュリティ更新プログラム ガイド",
+      "backLink": "バックナンバー一覧へ",
+      "guideLink": "実践ガイド一覧へ"
+    },
+    "en": {
+      "title": "Azure AI Security Updates",
+      "subscribe": "Subscribe to security updates via RSS",
+      "intro": "Security information for users of Azure OpenAI, Microsoft Foundry, Azure AI Search, and Azure Machine Learning.",
+      "emergency": "Urgent notices",
+      "latest": "Latest issue",
+      "guides": "Practical guides (permanent)",
+      "backnumbers": "Previous issues (past 3 months)",
+      "read": "Read →",
+      "readLatest": "Read latest issue →",
+      "readDetails": "Read details →",
+      "list": "All updates",
+      "close": "Close",
+      "urgent": "Urgent: ",
+      "newGuide": "New guide: ",
+      "languages": "Language",
+      "links": "Security update links",
+      "empty": "There are no current regular issues.",
+      "reviewed": "Last reviewed: ",
+      "reviewCycle": "(review every 6 months)",
+      "published": "Published: ",
+      "period": "Coverage: ",
+      "asOf": "This issue reflects information available at the time of publication.",
+      "expired": "This issue is no longer current.",
+      "expiredDetail": "Its contents may be out of date. Visit the updates page for current information.",
+      "retention": "Issues older than 3 months (90 days) are removed from this list. For the latest information, see:",
+      "msrc": "MSRC Security Update Guide",
+      "backLink": "Previous issues",
+      "guideLink": "Practical guides"
+    }
+  },
+  "items": [
+    {
+      "id": "ai-security-weekly-002-en",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 2 (December 14–20, 2026)",
+      "summary": "AI-assisted attacks confirmed in Japan / Agent tool governance and indirect prompt injection / Pre-holiday AI resource checks",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "ai-security-weekly-002",
+      "translationKey": "ai-security-weekly-002",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 2 号（2026 年 12 月 14 日～20 日）",
+      "summary": "AI エージェントによる攻撃が国内でも確認／エージェントのツール制御と間接プロンプト インジェクション／年末年始前の AI リソース点検",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/2026/12/23/ai-security-weekly-002/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide-en",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Establish guardrails for Azure OpenAI / Foundry resources with Azure Policy",
+      "summary": "Govern authentication, networking, models, agents, and logging with Azure Policy",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "azure-ai-policy-guardrails-guide",
+      "translationKey": "azure-ai-policy-guardrails-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の設定を「人に頼らず守らせる」実践ガイド ― Azure Policy で AI リソースのガードレールを敷く",
+      "summary": "Azure Policy で認証・ネットワーク・モデル・エージェント・ログの設定を守らせる",
+      "date": "2026-12-23T00:00:00.000Z",
+      "expires": null,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/2026/12/23/azure-ai-policy-guardrails-guide/"
+    },
+    {
+      "id": "ai-security-weekly-001-en",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "en",
+      "kind": "weekly",
+      "title": "Azure AI Security Updates — Issue 1 (December 7–13, 2026)",
+      "summary": "Stolen credentials put AI services at risk / Critical ASP.NET and IIS vulnerabilities, and more",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "ai-security-weekly-001",
+      "translationKey": "ai-security-weekly-001",
+      "lang": "ja",
+      "kind": "weekly",
+      "title": "Azure AI セキュリティ情報 第 1 号（2026 年 12 月 7 日～13 日）",
+      "summary": "AI サービスの認証情報が狙われている／ASP.NET・IIS の緊急の脆弱性 ほか",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": 90,
+      "reviewed": null,
+      "url": "https://jpaiblog.github.io/blog/2026/12/16/ai-security-weekly-001/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide-en",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "en",
+      "kind": "guide",
+      "title": "Moving away from API keys in Azure OpenAI / Foundry — a practical guide to disableLocalAuth and managed identities",
+      "summary": "How to disable local authentication and migrate to Microsoft Entra ID and managed identities",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://jpaiblog.github.io/blog/en/2026/12/16/azure-ai-keyless-auth-guide/"
+    },
+    {
+      "id": "azure-ai-keyless-auth-guide",
+      "translationKey": "azure-ai-keyless-auth-guide",
+      "lang": "ja",
+      "kind": "guide",
+      "title": "Azure OpenAI / Foundry の「キー認証をやめる」実践ガイド ― disableLocalAuth とマネージド ID への移行手順",
+      "summary": "disableLocalAuth とマネージド ID への移行手順",
+      "date": "2026-12-16T00:00:00.000Z",
+      "expires": null,
+      "reviewed": "2026-12-13",
+      "url": "https://jpaiblog.github.io/blog/2026/12/16/azure-ai-keyless-auth-guide/"
+    }
+  ]
+}</script>
+<script defer src="/blog/security-assets/rules.js"></script>
+<script defer src="/blog/security-assets/banner.js"></script>
+
+    <script>setLoadingBarProgress(40);</script>
+  <div class="l_body">
+    <div class='container clearfix'>
+      <div class='l_main'>
+        <article id="post-prompt-flow-retirement-agent-framework-migration"
+  class="post white-box article-type-post"
+  itemscope itemprop="blogPost">
+	<section class='meta'>
+	<h2 class="title">
+  	<a href="/blog/2026/12/24/prompt-flow-retirement-agent-framework-migration/">
+    	プロンプト フローの廃止（2027 年 4 月 20 日）と Microsoft Agent Framework への移行について
+    </a>
+  </h2>
+	<time>
+	  12月 24, 2026
+	</time>
+	
+	</section>
+	
+		<section class="toc-wrapper"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%BB%83%E6%AD%A2%E3%81%AE%E6%A6%82%E8%A6%81"><span class="toc-number">1.</span> <span class="toc-text">廃止の概要</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F"><span class="toc-number">2.</span> <span class="toc-text">よくある質問</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1-%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E6%B8%88%E3%81%BF%E3%81%AE%E3%83%95%E3%83%AD%E3%83%BC%E3%82%82%E7%A7%BB%E8%A1%8C%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.1</span> <span class="toc-text">Q1. デプロイ済みのフローも移行が必要ですか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2-%E5%BB%83%E6%AD%A2%E6%97%A5%E3%81%BE%E3%81%A7%E4%BD%BF%E3%81%84%E7%B6%9A%E3%81%91%E3%82%89%E3%82%8C%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.2</span> <span class="toc-text">Q2. 廃止日まで使い続けられますか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3-Agent-Framework-%E3%81%AF%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E5%8F%96%E3%82%8A%E8%BE%BC%E3%82%81%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.3</span> <span class="toc-text">Q3. Agent Framework はそのままフローを取り込めますか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q4-%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E5%85%88%E3%81%AF%E3%81%A9%E3%81%93%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.4</span> <span class="toc-text">Q4. デプロイ先はどこですか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q5-%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B9%E3%81%A8%E5%AE%9F%E8%A1%8C%E5%B1%A5%E6%AD%B4%E3%81%AF%E3%81%A9%E3%81%86%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.5</span> <span class="toc-text">Q5. トレースと実行履歴はどうなりますか？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q6-%E5%BB%83%E6%AD%A2%E5%89%8D%E3%81%AB%E4%BD%95%E3%82%92%E4%BF%9D%E5%AD%98%E3%81%97%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F"><span class="toc-number">2.6</span> <span class="toc-text">Q6. 廃止前に何を保存しますか？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E7%A7%BB%E8%A1%8C%E5%AF%BE%E8%B1%A1%E3%81%AE%E6%B4%97%E3%81%84%E5%87%BA%E3%81%97"><span class="toc-number">3.</span> <span class="toc-text">移行対象の洗い出し</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E7%94%BB%E9%9D%A2%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B"><span class="toc-number">3.1</span> <span class="toc-text">3-1. 画面で確認する</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E3%82%92%E4%B8%80%E8%A6%A7%E3%81%99%E3%82%8B"><span class="toc-number">3.2</span> <span class="toc-text">3-2. ワークスペースを一覧する</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E7%A7%BB%E8%A1%8C%E3%81%AE%E9%80%B2%E3%82%81%E6%96%B9"><span class="toc-number">4.</span> <span class="toc-text">移行の進め方</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-Azure-Machine-Learning-%E3%81%A8-Foundry-%E3%81%AE%E9%81%95%E3%81%84"><span class="toc-number">5.</span> <span class="toc-text">Azure Machine Learning と Foundry の違い</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E5%8F%82%E8%80%83%E6%83%85%E5%A0%B1"><span class="toc-number">6.</span> <span class="toc-text">参考情報</span></a></li></ol></section>
+	
+	<section class="article typo">
+  	<div class="article-entry" itemprop="articleBody">
+      <p>こんにちは、Azure Machine Learning サポート チームの望月です。</p>
+<p>この記事では、Azure Machine Learning と Microsoft Foundry のプロンプト フローについて、廃止への対応と移行の進め方を整理します。</p>
+<blockquote>
+<p><strong>対象期間</strong>：本記事は、プロンプト フローの廃止日（<strong>2027 年 4 月 20 日</strong>）までの移行を対象とします。</p>
+</blockquote>
+<span id="more"></span>
+
+<h2 id="1-廃止の概要" data-numbered-heading><a href="#1-廃止の概要" class="headerlink" title="1. 廃止の概要"></a><span class="heading-number">1.</span> 廃止の概要</h2><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>対象</td>
+<td>Microsoft Foundry と Azure Machine Learning のプロンプト フロー</td>
+</tr>
+<tr>
+<td>廃止日</td>
+<td>2027 年 4 月 20 日</td>
+</tr>
+<tr>
+<td>移行先</td>
+<td>Microsoft Agent Framework など、サポートされるコードベースの構成</td>
+</tr>
+<tr>
+<td>対象機能</td>
+<td>Web の作成画面、VS Code 拡張、関連ランタイム イメージ</td>
+</tr>
+<tr>
+<td>移行準備</td>
+<td>定義・コード・接続・評価データ・デプロイ構成の保存</td>
+</tr>
+</tbody></table>
+<p><code>promptflow-runtime</code>、<code>promptflow-runtime-stable</code>、<code>promptflow-python</code> などのランタイム イメージは、セキュリティ更新やパッケージ更新を含めて今後更新されません。新規開発での利用は推奨されていません。廃止日以降は Web の作成画面、VS Code 拡張機能、関連するコンテナー イメージを含め、サポートされず利用できなくなります。</p>
+<h2 id="2-よくある質問" data-numbered-heading><a href="#2-よくある質問" class="headerlink" title="2. よくある質問"></a><span class="heading-number">2.</span> よくある質問</h2><h3 id="Q1-デプロイ済みのフローも移行が必要ですか？" data-numbered-heading><a href="#Q1-デプロイ済みのフローも移行が必要ですか？" class="headerlink" title="Q1. デプロイ済みのフローも移行が必要ですか？"></a><span class="heading-number">2.1</span> Q1. デプロイ済みのフローも移行が必要ですか？</h3><p>A. フローのランタイムやコンテナー イメージへの依存を確認し、廃止日までの移行を計画してください。サポート終了と、個々の稼働中エンドポイントの停止動作は区別し、継続稼働を前提にしないでください。</p>
+<h3 id="Q2-廃止日まで使い続けられますか？" data-numbered-heading><a href="#Q2-廃止日まで使い続けられますか？" class="headerlink" title="Q2. 廃止日まで使い続けられますか？"></a><span class="heading-number">2.2</span> Q2. 廃止日まで使い続けられますか？</h3><p>A. 最新の利用可能期間をご確認ください。イメージの更新停止がある場合は、期間内でもセキュリティ・依存パッケージのリスクが残ります。新規開発を増やすのではなく、早めの移行準備をおすすめします。</p>
+<h3 id="Q3-Agent-Framework-はそのままフローを取り込めますか？" data-numbered-heading><a href="#Q3-Agent-Framework-はそのままフローを取り込めますか？" class="headerlink" title="Q3. Agent Framework はそのままフローを取り込めますか？"></a><span class="heading-number">2.3</span> Q3. Agent Framework はそのままフローを取り込めますか？</h3><p>A. 自動変換を前提にせず、YAML とノードをコードベースのワークフローに対応付けて再実装してください。以下は移行の考え方で、SDK のバージョンによって API は異なります。</p>
+<table>
+<thead>
+<tr>
+<th>プロンプト フロー</th>
+<th>移行先の考え方</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>フローのグラフ</td>
+<td><code>WorkflowBuilder</code> によるワークフロー</td>
+</tr>
+<tr>
+<td>ノード</td>
+<td><code>Executor</code> とハンドラー</td>
+</tr>
+<tr>
+<td>LLM ノード</td>
+<td><code>AzureOpenAIChatClient().as_agent(...)</code> など、対象 API に対応するクライアント</td>
+</tr>
+<tr>
+<td>Python ノード</td>
+<td>ハンドラー内の Python 処理</td>
+</tr>
+<tr>
+<td>分岐</td>
+<td><code>.add_edge(source, target, condition=fn)</code></td>
+</tr>
+<tr>
+<td>並列・集約</td>
+<td><code>.add_fan_out_edges(...)</code>／<code>.add_fan_in_edges(...)</code></td>
+</tr>
+<tr>
+<td>ベクター検索</td>
+<td><code>AzureAISearchContextProvider</code> などのコンテキスト プロバイダー</td>
+</tr>
+<tr>
+<td>接続</td>
+<td>マネージド ID、環境設定、Key Vault</td>
+</tr>
+<tr>
+<td>評価フロー</td>
+<td>Azure AI Evaluation SDK の <code>SimilarityEvaluator</code> など</td>
+</tr>
+<tr>
+<td>エンドポイント</td>
+<td>API ラッパーとデプロイ先を別途選定</td>
+</tr>
+</tbody></table>
+<p>2026 年 12 月 25 日のローカル検証では、Windows／Python 3.12.10、<code>agent-framework-core==1.29.0</code> で、Python 処理、条件分岐、ファンアウト・ファンインの 3 テストが成功しました。実際の <code>Executor</code>、<code>WorkflowBuilder</code>、<code>WorkflowContext</code>、<code>handler</code> を使い、<code>WorkflowBuilder(start_executor=...)</code> で開始ノードを指定しています。これは LLM・検索・Azure デプロイや、元の Prompt Flow 全体の移植を検証した結果ではありません。</p>
+<h3 id="Q4-デプロイ先はどこですか？" data-numbered-heading><a href="#Q4-デプロイ先はどこですか？" class="headerlink" title="Q4. デプロイ先はどこですか？"></a><span class="heading-number">2.4</span> Q4. デプロイ先はどこですか？</h3><p>A. Azure Container Apps、Azure Functions、コンテナー ホスト、対応する Foundry Agent Service などをご検討ください。Agent Framework 自体がホスティングを提供するとは限りません。選定にあたっては、既存の認証、スケーリング、タイムアウト、ネットワーク、料金の要件を満たすか、ご確認をお願いします。</p>
+<h3 id="Q5-トレースと実行履歴はどうなりますか？" data-numbered-heading><a href="#Q5-トレースと実行履歴はどうなりますか？" class="headerlink" title="Q5. トレースと実行履歴はどうなりますか？"></a><span class="heading-number">2.5</span> Q5. トレースと実行履歴はどうなりますか？</h3><p>A. OpenTelemetry ベースのトレースなどへの移行をご検討ください。Application Insights に送信する場合は Azure Monitor の構成をご確認ください。Foundry のプロジェクト設定だけで任意のアプリのトレースが自動送信されるとは限らないため、SDK・ホスト側も含めて送信と閲覧の検証をお願いします。</p>
+<h3 id="Q6-廃止前に何を保存しますか？" data-numbered-heading><a href="#Q6-廃止前に何を保存しますか？" class="headerlink" title="Q6. 廃止前に何を保存しますか？"></a><span class="heading-number">2.6</span> Q6. 廃止前に何を保存しますか？</h3><ul>
+<li><code>flow.dag.yaml</code>、Python ノード、プロンプトなどのファイル一式</li>
+<li>接続先、モデルのデプロイ名、必要な権限（キーそのものは原稿やリポジトリへ保存しない）</li>
+<li>エンドポイントの構成、依存パッケージ、環境の定義</li>
+<li>比較用の入力・出力と評価基準（機密情報の扱いを確認）</li>
+</ul>
+<h2 id="3-移行対象の洗い出し" data-numbered-heading><a href="#3-移行対象の洗い出し" class="headerlink" title="3. 移行対象の洗い出し"></a><span class="heading-number">3.</span> 移行対象の洗い出し</h2><h3 id="3-1-画面で確認する" data-numbered-heading><a href="#3-1-画面で確認する" class="headerlink" title="3-1. 画面で確認する"></a><span class="heading-number">3.1</span> 3-1. 画面で確認する</h3><p>Azure Machine Learning スタジオのプロンプト フロー一覧を確認してください。自分が作成したものだけに絞るフィルターがないか確認し、他の作成者とアーカイブ済みのフローも調べてください。</p>
+<p>Foundry は、クラシック ポータルのハブ ベースのプロジェクトも確認対象に含めてください。デプロイ済みのマネージド オンライン エンドポイントと、フローを呼び出すアプリも対象です。</p>
+<h3 id="3-2-ワークスペースを一覧する" data-numbered-heading><a href="#3-2-ワークスペースを一覧する" class="headerlink" title="3-2. ワークスペースを一覧する"></a><span class="heading-number">3.2</span> 3-2. ワークスペースを一覧する</h3><p>Azure Resource Graph の例です。これはフローそのものではなく、ワークスペースの一覧です。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Resources</span><br><span class="line">| where type =~ &#x27;microsoft.machinelearningservices/workspaces&#x27;</span><br><span class="line">| project name, resourceGroup, subscriptionId, kind, location</span><br></pre></td></tr></table></figure>
+
+<p>ワークスペースごとの一覧取得には、<code>pfazure</code> をご利用ください。ほかの作成者とアーカイブ済みのフローも含める例です。利用するバージョンの CLI リファレンスまたは <code>pfazure flow list --help</code> で、オプションの確認をお願いします。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">pfazure flow list \</span><br><span class="line">  --subscription <span class="string">&quot;&lt;subscription-id&gt;&quot;</span> \</span><br><span class="line">  --resource-group <span class="string">&quot;&lt;resource-group&gt;&quot;</span> \</span><br><span class="line">  --workspace-name <span class="string">&quot;&lt;workspace-name&gt;&quot;</span> \</span><br><span class="line">  --include-others \</span><br><span class="line">  --include-archived \</span><br><span class="line">  --max-results 100 \</span><br><span class="line">  --output json</span><br></pre></td></tr></table></figure>
+
+<p>取得上限に達した場合は、その結果だけで全件取得と判断せず、ページングや追加取得の方法を確認してください。</p>
+<p>上記のオプションは <a target="_blank" rel="noopener" href="https://microsoft.github.io/promptflow/reference/pfazure-command-reference.html#pfazure-flow-list">pfazure の CLI リファレンス</a>に記載されています。<code>--max-results</code> の上限は 100 です。取得件数が上限に達する場合は、ワークスペースやフローの種類ごとの確認も組み合わせてください。</p>
+<h2 id="4-移行の進め方" data-numbered-heading><a href="#4-移行の進め方" class="headerlink" title="4. 移行の進め方"></a><span class="heading-number">4.</span> 移行の進め方</h2><ol>
+<li><strong>監査とマッピング</strong>：全ノード、接続、権限、エンドポイント、呼び出し元を整理してください。</li>
+<li><strong>再構築</strong>：単純な経路から実装し、分岐、並列、検索、エラー処理を追加してください。</li>
+<li><strong>検証</strong>：同じ入力で結果を比較し、品質、処理時間、費用、認証、障害時の動作の評価をお願いします。</li>
+<li><strong>運用準備</strong>：トレース、監視、デプロイ、CI&#x2F;CD の品質ゲートをご用意ください。</li>
+<li><strong>切り替え</strong>：段階的にトラフィックを移し、切り戻しを可能にしたまま安定稼働をご確認ください。</li>
+</ol>
+<p>移行ガイドの平均類似度スコア 3.5／5 は目安で、アプリ全般の合格保証ではありません。評価器の仕様と業務要件に基づいて、重要なケースの合格条件を設定してください。</p>
+<p>今回確認した Core／Foundry パッケージの Python 要件は <strong>3.11 以上</strong>です。古い移行例の「3.10 以上」をそのまま使わず、利用バージョンの要件を確認してください。実行確認したのは Core 1.29.0 で、Foundry 連携パッケージの導入までは確認していません。</p>
+<h2 id="5-Azure-Machine-Learning-と-Foundry-の違い" data-numbered-heading><a href="#5-Azure-Machine-Learning-と-Foundry-の違い" class="headerlink" title="5. Azure Machine Learning と Foundry の違い"></a><span class="heading-number">5.</span> Azure Machine Learning と Foundry の違い</h2><p>元のフローの掲載先だけでクライアントが決まるわけではありません。移行後に使う API・エンドポイントに合うクライアントを選んでください。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>確認ポイント</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Azure OpenAI</td>
+<td><code>https://&lt;resource&gt;.openai.azure.com</code> など、対象 API のエンドポイント</td>
+</tr>
+<tr>
+<td>Foundry プロジェクト</td>
+<td>プロジェクトの完全なエンドポイント。リソースのホスト名だけで代用しない</td>
+</tr>
+<tr>
+<td>クライアント</td>
+<td><code>AzureOpenAIChatClient</code>／Foundry 連携など、利用 SDK の現行 API と照合</td>
+</tr>
+<tr>
+<td>トレース</td>
+<td>プロジェクト、SDK、ホスト、送信先の構成とアクセス権</td>
+</tr>
+<tr>
+<td>デプロイ</td>
+<td>実行時間、ネットワーク、認証、スケール、料金</td>
+</tr>
+</tbody></table>
+<p>旧リソースを削除する際は、依存関係とデータ保持を確認し、比較・切り戻しに必要な情報を保全してください。</p>
+<h2 id="6-参考情報" data-numbered-heading><a href="#6-参考情報" class="headerlink" title="6. 参考情報"></a><span class="heading-number">6.</span> 参考情報</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/machine-learning/prompt-flow/migrate-prompt-flow-to-agent-framework">プロンプト フローから Agent Framework への移行（Azure Machine Learning）</a></li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/ja-jp/azure/foundry-classic/how-to/prompt-flow-migration-overview">Foundry（クラシック）の移行概要</a></li>
+</ul>
+<p>本記事の内容は公開時点の情報に基づきます。SDK の API と必要な設定は利用するバージョンのドキュメントをご参照ください。</p>
+
+  	</div>
+	  
+	  <div class="article-tags tags">
+      
+        <a href="/blog/tags/Azure-Machine-Learning/">Azure Machine Learning</a>
+      
+        <a href="/blog/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+      
+        <a href="/blog/tags/%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88-%E3%83%95%E3%83%AD%E3%83%BC/">プロンプト フロー</a>
+      
+        <a href="/blog/tags/Microsoft-Agent-Framework/">Microsoft Agent Framework</a>
+      
+	  </div>
+    
+		
+	
+		<div class="art-item-footer">
+				
+				
+					<span class="art-item-right">next：<a href="/blog/2025/04/10/AML_deprecate-CLI-v1/" rel="next"  title="Azure CLI の Azure Machine Learning 拡張機能 v1 の廃止に伴う影響について">
+						Azure CLI の Azure Machine Learning 拡張機能 v1 の廃止に伴う影響について
+					</a><i class="icon icon-chevron-thin-right"></i></span>
+				
+		</div>
+	
+	</section>
+	
+</article>
+<script>
+	window.subData = {
+		title: 'プロンプト フローの廃止（2027 年 4 月 20 日）と Microsoft Agent Framework への移行について',
+		tools: true
+	}
+</script>
+
+      </div>
+      <aside class='l_side'>
+        
+  <section class='m_widget about'>
+<img class='avatar waves-image' src="https://jpmlblog.github.io/blog/favicon/mstile-150x150.png" alt="">
+
+<div class='header'>jpmlblog</div>
+
+<div class='content'>
+<div class='desc'>
+    このサイトはマイクロソフトの Azure Machine Learning サポート チームによって運営されております。</br></br>
+    Powered by: Azure Machine Learning サポート チーム (大貫、鈴木、マウイ)</br></br>
+    Web master: 望月
+</div>
+</div>
+</section>
+
+  <section class='m_widget links'>
+<div class='header'>Links</div>
+<div class='content'>
+    <ul class="entry">
+    
+        <li><a class="flat-box" target="_blank" href="https://jpaiblog.github.io/blog/">
+            <div class='name'>Japan Cognitive Service Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://jpiotblog.github.io/blog/">
+            <div class='name'>Japan IoT Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://jpmlblog.github.io/blog/">
+            <div class='name'>Japan Machine Learning Support Blog</div>
+        </a></li>
+    
+        <li><a class="flat-box" target="_blank" href="https://jpwdkblog.github.io/blog/">
+            <div class='name'>Japan WDK Support Blog</div>
+        </a></li>
+    
+    </ul>
+</div>
+</section>
+
+  <section class='m_widget categories'>
+<div class='header'>Categories</div>
+<div class='content'>
+    
+    <ul class="entry">
+    
+        <li><a class="flat-box" href="/blog/categories/Azure-Machine-Learning/"><div class='name'>Azure Machine Learning</div><div class='badget'>22</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Azure-Machine-Learning-Studio-Classic/"><div class='name'>Azure Machine Learning Studio (Classic)</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Azure-Machine-Learning-Studio-Classic/"><div class='name'>Azure Machine Learning Studio (classic)</div><div class='badget'>1</div></a></li>
+    
+        <li><a class="flat-box" href="/blog/categories/Azure-Machine-Learning-%E5%85%A8%E8%88%AC/"><div class='name'>Azure Machine Learning 全般</div><div class='badget'>3</div></a></li>
+    
+    </ul>
+    
+</div>
+</section>
+
+  
+<div class="m_widget tagcloud">
+    <div class="header">Tags</div>
+    <div class='content'>
+        <a href="/blog/tags/AutoML/" style="font-size: 14px; color: #808080">AutoML</a> <a href="/blog/tags/Automated-Machine-Learning/" style="font-size: 20px; color: #000">Automated Machine Learning</a> <a href="/blog/tags/Azure-Container-Instances/" style="font-size: 14px; color: #808080">Azure Container Instances</a> <a href="/blog/tags/Azure-Functions/" style="font-size: 20px; color: #000">Azure Functions</a> <a href="/blog/tags/Azure-Machine-Learning/" style="font-size: 14px; color: #808080">Azure Machine Learning</a> <a href="/blog/tags/Blob-%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E3%83%BC/" style="font-size: 14px; color: #808080">Blob コンテナー</a> <a href="/blog/tags/CLI/" style="font-size: 14px; color: #808080">CLI</a> <a href="/blog/tags/Dataset/" style="font-size: 14px; color: #808080">Dataset</a> <a href="/blog/tags/FAQ/" style="font-size: 14px; color: #808080">FAQ</a> <a href="/blog/tags/Internet-Explorer-11/" style="font-size: 14px; color: #808080">Internet Explorer 11</a> <a href="/blog/tags/Microsoft-Agent-Framework/" style="font-size: 14px; color: #808080">Microsoft Agent Framework</a> <a href="/blog/tags/Microsoft-Foundry/" style="font-size: 14px; color: #808080">Microsoft Foundry</a> <a href="/blog/tags/Notebook/" style="font-size: 14px; color: #808080">Notebook</a> <a href="/blog/tags/Private-Endpoint/" style="font-size: 14px; color: #808080">Private Endpoint</a> <a href="/blog/tags/Private-Link/" style="font-size: 14px; color: #808080">Private Link</a> <a href="/blog/tags/SDK/" style="font-size: 14px; color: #808080">SDK</a> <a href="/blog/tags/SDK-v2/" style="font-size: 14px; color: #808080">SDK v2</a> <a href="/blog/tags/deprecate/" style="font-size: 20px; color: #000">deprecate</a> <a href="/blog/tags/v1/" style="font-size: 20px; color: #000">v1</a> <a href="/blog/tags/v2-API/" style="font-size: 14px; color: #808080">v2 API</a> <a href="/blog/tags/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB/" style="font-size: 14px; color: #808080">はじめに</a> <a href="/blog/tags/%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0-%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9/" style="font-size: 14px; color: #808080">コンピューティング インスタンス</a> <a href="/blog/tags/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E7%B5%82%E4%BA%86/" style="font-size: 14px; color: #808080">サービス終了</a> <a href="/blog/tags/%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4/" style="font-size: 14px; color: #808080">デプロイ</a> <a href="/blog/tags/%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3/" style="font-size: 20px; color: #000">パイプライン</a> <a href="/blog/tags/%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%AB/" style="font-size: 14px; color: #808080">ファイアウォール</a> <a href="/blog/tags/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%85%B1%E6%9C%89/" style="font-size: 14px; color: #808080">ファイル共有</a> <a href="/blog/tags/%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7/" style="font-size: 14px; color: #808080">プロキシ</a> <a href="/blog/tags/%E3%83%97%E3%83%AD%E3%83%B3%E3%83%97%E3%83%88-%E3%83%95%E3%83%AD%E3%83%BC/" style="font-size: 14px; color: #808080">プロンプト フロー</a> <a href="/blog/tags/%E3%83%A2%E3%83%87%E3%83%AB-%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4/" style="font-size: 14px; color: #808080">モデル デプロイ</a> <a href="/blog/tags/%E3%83%A2%E3%83%87%E3%83%AB%E7%99%BB%E9%8C%B2/" style="font-size: 14px; color: #808080">モデル登録</a> <a href="/blog/tags/%E3%83%A9%E3%82%A4%E3%83%95%E3%82%B5%E3%82%A4%E3%82%AF%E3%83%AB/" style="font-size: 20px; color: #000">ライフサイクル</a> <a href="/blog/tags/%E3%83%AA%E3%82%BD%E3%83%BC%E3%82%B9%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97/" style="font-size: 14px; color: #808080">リソースグループ</a> <a href="/blog/tags/%E3%83%AA%E3%82%BD%E3%83%BC%E3%82%B9%E5%89%8A%E9%99%A4/" style="font-size: 14px; color: #808080">リソース削除</a> <a href="/blog/tags/%E4%BB%AE%E6%83%B3%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF/" style="font-size: 20px; color: #000">仮想ネットワーク</a> <a href="/blog/tags/%E4%BE%A1%E6%A0%BC/" style="font-size: 14px; color: #808080">価格</a> <a href="/blog/tags/%E5%8F%82%E8%80%83%E6%83%85%E5%A0%B1/" style="font-size: 14px; color: #808080">参考情報</a> <a href="/blog/tags/%E5%90%8D%E5%89%8D%E4%BB%98%E3%81%91%E8%A6%8F%E5%89%87/" style="font-size: 14px; color: #808080">名前付け規則</a> <a href="/blog/tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96%E6%89%8B%E9%A0%86/" style="font-size: 14px; color: #808080">情報採取手順</a> <a href="/blog/tags/%E6%8E%A8%E8%AB%96/" style="font-size: 14px; color: #808080">推論</a> <a href="/blog/tags/%E6%97%A5%E6%9C%AC%E8%AA%9E/" style="font-size: 14px; color: #808080">日本語</a> <a href="/blog/tags/%E6%A8%A9%E9%99%90/" style="font-size: 14px; color: #808080">権限</a>
+    </div>
+</div>
+
+
+
+      </aside>
+      <script>setLoadingBarProgress(60);</script>
+    </div>
+  </div>
+  <footer id="footer" class="clearfix">
+
+	<div class="social-wrapper">
+  	
+      
+        <a href="https://github.com/damochiz" class="social github"
+          target="_blank" rel="external">
+          <span class="icon icon-github"></span>
+        </a>
+      
+        <a href="/blog/atom.xml" class="social rss"
+          target="_blank" rel="external">
+          <span class="icon icon-rss"></span>
+        </a>
+      
+    
+  </div>
+  
+  <div>Theme <a target="_blank" rel="noopener" href='https://github.com/stkevintan/hexo-theme-material-flow' class="codename">MaterialFlow</a>.</div>
+  
+</footer>
+
+
+  <script>setLoadingBarProgress(80);</script>
+  
+
+
+<script src="/blog/js/jquery.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.js" integrity="sha384-XbLjzrg2VXJ9e4DTElYj8v75vQtVcSO3C7P9cYnD4HSDQ65tOR6CGDNnkaLKaK44" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/3.3.2/scrollreveal.min.js" integrity="sha384-2V3lU9nRprCnbWaJj3LPxSPdOMVMx8ESFqsyr9nsgBh3WYPwGUuCLMwK3Rt0f21A" crossorigin="anonymous"></script>
+
+<script src="/blog/js/jquery.fitvids.js"></script>
+
+<script>
+	var GOOGLE_CUSTOM_SEARCH_API_KEY = "";
+	var GOOGLE_CUSTOM_SEARCH_ENGINE_ID = "";
+	var ALGOLIA_API_KEY = "";
+	var ALGOLIA_APP_ID = "";
+	var ALGOLIA_INDEX_NAME = "";
+  var AZURE_SERVICE_NAME = "";
+  var AZURE_INDEX_NAME = "";
+  var AZURE_QUERY_KEY = "";
+  var BAIDU_API_ID = "";
+  var SEARCH_SERVICE = "hexo";
+  var ROOT = "/blog/"||"/";
+  if(!ROOT.endsWith('/'))ROOT += '/';
+</script>
+
+<script src="/blog/js/search.js"></script>
+
+
+<script src="/blog/js/app.js"></script>
+
+
+
+  <script>setLoadingBarProgress(100);</script>
+</body>
+</html>
