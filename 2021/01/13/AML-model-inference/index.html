@@ -27,17 +27,17 @@
 <meta property="og:site_name" content="Japan Machine Learning Support Blog">
 <meta property="og:description" content="本記事では、Azure Machne Learning で作成したモデルを SDK を使用して推論実行する方法を紹介します。試験的に作成したモデルの評価を行う場合には、都度 Web サービスにデプロイする方法は効率的ではないため、ローカルにロードして推論実行する手順を紹介します。また、Web サービスにデプロイして推論を実行する方法についても併せて紹介します。">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-model-inference/AML-algorithm-list.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-model-inference/AML-algorithm-details.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-model-inference/AML-inference-result.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-model-inference/AML-forecasting-sample.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-model-inference/AML-algorithm-list.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-model-inference/AML-algorithm-details.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-model-inference/AML-inference-result.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-model-inference/AML-forecasting-sample.png">
 <meta property="article:published_time" content="2021-01-13T03:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-05T05:13:15.000Z">
+<meta property="article:modified_time" content="2026-12-26T13:03:01.450Z">
 <meta property="article:author" content="jpmlblog">
 <meta property="article:tag" content="モデル デプロイ">
 <meta property="article:tag" content="推論">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://jpmlblog.github.io/images/AML-model-inference/AML-algorithm-list.png">
+<meta name="twitter:image" content="https://jpmlblog.github.io/blog/images/AML-model-inference/AML-algorithm-list.png">
     
   <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
   
@@ -152,7 +152,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-26T05:07:01.837Z",
+  "generated": "2026-12-26T13:03:53.446Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "indexUrls": {
     "ja": "https://jpaiblog.github.io/blog/security/",
@@ -361,9 +361,9 @@
 </ul>
 <p>自動機械学習では、複数のアルゴリズムと前処理の組み合わせを試し、それぞれの実行でモデルを作成します。上記チュートリアルのとおりに実行すると、「my-1st-automl-experiment」 という名前の実験の中で、複数のモデルが作成されます。このうちひとつのモデルをローカルにロードして、推論実行する方法を紹介します。  </p>
 <p>モデルは、VotingEnsemble を選択します。  </p>
-<p><img src="https://jpmlblog.github.io/images/AML-model-inference/AML-algorithm-list.png" width=800px align="left" border="1"><br clear="left">  </p>
+<p><img src="https://jpmlblog.github.io/blog/images/AML-model-inference/AML-algorithm-list.png" width=800px align="left" border="1"><br clear="left">  </p>
 <p>「詳細」 タブより実行 ID を確認します。  </p>
-<p><img src="https://jpmlblog.github.io/images/AML-model-inference/AML-algorithm-details.png" width=500px align="left" border="1"><br clear="left">  </p>
+<p><img src="https://jpmlblog.github.io/blog/images/AML-model-inference/AML-algorithm-details.png" width=500px align="left" border="1"><br clear="left">  </p>
 <p>Notebooks メニューより任意のフォルダーに新しいノートブックを作成し、以下のコードを入力、実行します。experiment_name や run_id は、ご利用環境に合わせて適宜変更ください。  </p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 実行 ID より Run オブジェクトを作成します。</span></span><br><span class="line"><span class="keyword">from</span> azureml.core <span class="keyword">import</span> Experiment, Workspace</span><br><span class="line"><span class="keyword">from</span> azureml.core.experiment <span class="keyword">import</span> Experiment</span><br><span class="line"><span class="keyword">from</span> azureml.core.run <span class="keyword">import</span> Run</span><br><span class="line"></span><br><span class="line">workspace = Workspace.from_config()</span><br><span class="line">experiment_name = <span class="string">&quot;my-1st-automl-experiment&quot;</span></span><br><span class="line">experiment = Experiment(workspace, experiment_name)</span><br><span class="line">run = Run(experiment=experiment, run_id=<span class="string">&#x27;AutoML_66d0eb73-e09c-435d-ae80-da060d204b09_69&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># モデル等の情報を download フォルダー配下に格納します。</span></span><br><span class="line">run.download_files(output_directory=<span class="string">&#x27;download&#x27;</span>)</span><br></pre></td></tr></table></figure>
 
@@ -379,10 +379,10 @@
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># y 列を削除して pandas のデータフレーム形式に変換します。</span></span><br><span class="line">test = test_dataset.drop_columns(columns=[<span class="string">&#x27;y&#x27;</span>])</span><br><span class="line">test_df = test.to_pandas_dataframe()</span><br><span class="line"></span><br><span class="line"><span class="comment"># predict メソッドを使用して推論を実行します。</span></span><br><span class="line">pred  = model.predict(test_df)</span><br><span class="line">pred.tolist()</span><br></pre></td></tr></table></figure>
 
 <p>以下の通り推論結果を表示できたかと思います。  </p>
-<p><img src="https://jpmlblog.github.io/images/AML-model-inference/AML-inference-result.png" width=700px align="left" border="1"><br clear="left">  </p>
+<p><img src="https://jpmlblog.github.io/blog/images/AML-model-inference/AML-inference-result.png" width=700px align="left" border="1"><br clear="left">  </p>
 <p>これらのコードは下記サンプル ノートブック <a target="_blank" rel="noopener" href="https://github.com/Azure/MachineLearningNotebooks/blob/master/how-to-use-azureml/automated-machine-learning/classification-bank-marketing-all-features/auto-ml-classification-bank-marketing-all-features.ipynb">auto-ml-classification-bank-marketing-all-features.ipynb</a> を参考にしておりますので、併せて参照ください。 </p>
 <blockquote>
-<p><strong>注意点</strong><br>時系列予測モデルの ForecastingParameters として target_rolling_window_size パラメーターを指定していると、predict の実行が失敗することが確認できています。これは predict メソッドが target_rolling_window_size パラメーターを使用したモデルでの実行をサポートしていないためです。このような場合、以下サンプル ノートブック <a target="_blank" rel="noopener" href="https://github.com/Azure/MachineLearningNotebooks/blob/master/how-to-use-azureml/automated-machine-learning/forecasting-orange-juice-sales/auto-ml-forecasting-orange-juice-sales.ipynb">auto-ml-forecasting-orange-juice-sales.ipynb</a> 、にありますとおり、predict メソッドではなく forecast メソッドの利用をご検討ください。<br><img src="https://jpmlblog.github.io/images/AML-model-inference/AML-forecasting-sample.png" width=800px align="left" border="1"><br clear="left">  </p>
+<p><strong>注意点</strong><br>時系列予測モデルの ForecastingParameters として target_rolling_window_size パラメーターを指定していると、predict の実行が失敗することが確認できています。これは predict メソッドが target_rolling_window_size パラメーターを使用したモデルでの実行をサポートしていないためです。このような場合、以下サンプル ノートブック <a target="_blank" rel="noopener" href="https://github.com/Azure/MachineLearningNotebooks/blob/master/how-to-use-azureml/automated-machine-learning/forecasting-orange-juice-sales/auto-ml-forecasting-orange-juice-sales.ipynb">auto-ml-forecasting-orange-juice-sales.ipynb</a> 、にありますとおり、predict メソッドではなく forecast メソッドの利用をご検討ください。<br><img src="https://jpmlblog.github.io/blog/images/AML-model-inference/AML-forecasting-sample.png" width=800px align="left" border="1"><br clear="left">  </p>
 </blockquote>
 <hr>
 <h2 id="Web-サービスとしてデプロイされたモデルを使用する" data-numbered-heading><a href="#Web-サービスとしてデプロイされたモデルを使用する" class="headerlink" title="Web サービスとしてデプロイされたモデルを使用する"></a><span class="heading-number">2.</span> Web サービスとしてデプロイされたモデルを使用する</h2><p>作成したモデルをローカル、ACI、AKS のいずれかに Web サービスとしてデプロイした場合、要求データを REST エンドポイントに対して送信することで推論結果を得られます。  </p>

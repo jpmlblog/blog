@@ -44,29 +44,6 @@
   </entry>
   
   <entry>
-    <title>Azure Machine Learning SDK v1 の廃止に伴い発生するアクションについて</title>
-    <link href="https://jpmlblog.github.io/blog/2025/04/10/AML_deprecate-SDK-v1/"/>
-    <id>https://jpmlblog.github.io/blog/2025/04/10/AML_deprecate-SDK-v1/</id>
-    <published>2025-04-09T15:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
-    
-    
-    <summary type="html">&lt;p&gt;件名 「Action required: Migrate to Azure Machine Learning SDK version 2 before 30 June 2026 (日本語版 - アクションが必要です：2026年6月30日までに、Azure Machine Learning SDK バージョン2 に移行してください。)」 の電子メールにて通知されている内容について、必要なアクションをご紹介させていただきます。  &lt;/p&gt;</summary>
-    
-    
-    
-    <category term="Azure Machine Learning" scheme="https://jpmlblog.github.io/blog/categories/Azure-Machine-Learning/"/>
-    
-    
-    <category term="SDK" scheme="https://jpmlblog.github.io/blog/tags/SDK/"/>
-    
-    <category term="v1" scheme="https://jpmlblog.github.io/blog/tags/v1/"/>
-    
-    <category term="deprecate" scheme="https://jpmlblog.github.io/blog/tags/deprecate/"/>
-    
-  </entry>
-  
-  <entry>
     <title>Azure CLI の Azure Machine Learning 拡張機能 v1 の廃止に伴う影響について</title>
     <link href="https://jpmlblog.github.io/blog/2025/04/10/AML_deprecate-CLI-v1/"/>
     <id>https://jpmlblog.github.io/blog/2025/04/10/AML_deprecate-CLI-v1/</id>
@@ -85,11 +62,34 @@
     <category term="Azure Machine Learning" scheme="https://jpmlblog.github.io/blog/categories/Azure-Machine-Learning/"/>
     
     
+    <category term="CLI" scheme="https://jpmlblog.github.io/blog/tags/CLI/"/>
+    
     <category term="v1" scheme="https://jpmlblog.github.io/blog/tags/v1/"/>
     
     <category term="deprecate" scheme="https://jpmlblog.github.io/blog/tags/deprecate/"/>
     
-    <category term="CLI" scheme="https://jpmlblog.github.io/blog/tags/CLI/"/>
+  </entry>
+  
+  <entry>
+    <title>Azure Machine Learning SDK v1 の廃止に伴い発生するアクションについて</title>
+    <link href="https://jpmlblog.github.io/blog/2025/04/10/AML_deprecate-SDK-v1/"/>
+    <id>https://jpmlblog.github.io/blog/2025/04/10/AML_deprecate-SDK-v1/</id>
+    <published>2025-04-09T15:00:00.000Z</published>
+    <updated>2026-08-05T05:13:15.000Z</updated>
+    
+    
+    <summary type="html">&lt;p&gt;件名 「Action required: Migrate to Azure Machine Learning SDK version 2 before 30 June 2026 (日本語版 - アクションが必要です：2026年6月30日までに、Azure Machine Learning SDK バージョン2 に移行してください。)」 の電子メールにて通知されている内容について、必要なアクションをご紹介させていただきます。  &lt;/p&gt;</summary>
+    
+    
+    
+    <category term="Azure Machine Learning" scheme="https://jpmlblog.github.io/blog/categories/Azure-Machine-Learning/"/>
+    
+    
+    <category term="v1" scheme="https://jpmlblog.github.io/blog/tags/v1/"/>
+    
+    <category term="deprecate" scheme="https://jpmlblog.github.io/blog/tags/deprecate/"/>
+    
+    <category term="SDK" scheme="https://jpmlblog.github.io/blog/tags/SDK/"/>
     
   </entry>
   
@@ -98,7 +98,7 @@
     <link href="https://jpmlblog.github.io/blog/2023/04/13/AML-automl-issue/"/>
     <id>https://jpmlblog.github.io/blog/2023/04/13/AML-automl-issue/</id>
     <published>2023-04-12T15:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.441Z</updated>
     
     
     <summary type="html">&lt;p&gt;Azure Machine Learning の AutoML ジョブにおいて、parquet ファイル形式のデータ アセットを使用した場合に発生する問題についてご紹介させていただきます。&lt;/p&gt;
@@ -118,7 +118,7 @@
     <link href="https://jpmlblog.github.io/blog/2023/02/28/AML_example_pipeline_lifecycle_v2/"/>
     <id>https://jpmlblog.github.io/blog/2023/02/28/AML_example_pipeline_lifecycle_v2/</id>
     <published>2023-02-27T15:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.460Z</updated>
     
     
     <summary type="html">&lt;p&gt;Azure Machine Learning SDK v2 を使用し、以下の Azure Machine Learning パイプラインの利用例について紹介させていただきます。今回紹介するライフサイクルは次の通りです。  &lt;/p&gt;
@@ -175,7 +175,7 @@
     <link href="https://jpmlblog.github.io/blog/2021/10/21/AML_example_pipeline_lifecycle/"/>
     <id>https://jpmlblog.github.io/blog/2021/10/21/AML_example_pipeline_lifecycle/</id>
     <published>2021-10-20T15:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.459Z</updated>
     
     
     <summary type="html">&lt;p&gt;Azure Machine Learning のライフサイクルを実現する Azure Machine Learning パイプラインの利用例について紹介させていただきます。今回紹介するライフサイクルは次の通りです。  &lt;/p&gt;
@@ -246,7 +246,7 @@
     <link href="https://jpmlblog.github.io/blog/2021/06/16/AML-storage-data-location/"/>
     <id>https://jpmlblog.github.io/blog/2021/06/16/AML-storage-data-location/</id>
     <published>2021-06-15T15:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.455Z</updated>
     
     
     <summary type="html">&lt;p&gt;Azure Machine Learning Studio で作成した実験用ノートブック ファイルやスクリプト、実験時のログ、アップロードしたファイルなどは、Azure Machine Learning ワークスペース既定のストレージ アカウントに格納されます。お問い合わせをいただくことが多い格納先について紹介します。  &lt;/p&gt;</summary>
@@ -267,7 +267,7 @@
     <link href="https://jpmlblog.github.io/blog/2021/03/29/AML-cannot-use-notebook/"/>
     <id>https://jpmlblog.github.io/blog/2021/03/29/AML-cannot-use-notebook/</id>
     <published>2021-03-28T15:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.442Z</updated>
     
     
     <summary type="html">&lt;p&gt;本記事では、Azure MachineLeaning Studio の Notebooks メニューで開いた Notebook で処理を実行した際に「現時点ではこれにはアクセスできません」とエラーメッセージが表示されてしまう場合の対応方法をご案内します。&lt;/p&gt;</summary>
@@ -288,7 +288,7 @@
     <link href="https://jpmlblog.github.io/blog/2021/01/13/AML-model-inference/"/>
     <id>https://jpmlblog.github.io/blog/2021/01/13/AML-model-inference/</id>
     <published>2021-01-13T03:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.450Z</updated>
     
     
     <summary type="html">&lt;p&gt;本記事では、Azure Machne Learning で作成したモデルを SDK を使用して推論実行する方法を紹介します。&lt;br&gt;試験的に作成したモデルの評価を行う場合には、都度 Web サービスにデプロイする方法は効率的ではないため、ローカルにロードして推論実行する手順を紹介します。また、Web サービスにデプロイして推論を実行する方法についても併せて紹介します。  &lt;/p&gt;</summary>
@@ -309,7 +309,7 @@
     <link href="https://jpmlblog.github.io/blog/2020/12/24/AML-deep-learning-for-automl/"/>
     <id>https://jpmlblog.github.io/blog/2020/12/24/AML-deep-learning-for-automl/</id>
     <published>2020-12-24T03:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.444Z</updated>
     
     
     <summary type="html">&lt;p&gt;Azure Machine Learning Studio から自動機械学習を実行する際、”ディープ ラーニングの有効化” のチェックを入れた場合の動作について紹介いたします。&lt;/p&gt;</summary>
@@ -328,7 +328,7 @@
     <link href="https://jpmlblog.github.io/blog/2020/11/30/AML-scheduled-pipeline/"/>
     <id>https://jpmlblog.github.io/blog/2020/11/30/AML-scheduled-pipeline/</id>
     <published>2020-11-30T03:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.454Z</updated>
     
     
     <summary type="html">&lt;p&gt;Azure Functions のタイマー トリガーを使用して、Azure Machine Learning で発行されたパイプラインを定期的に実行する方法を紹介します。&lt;/p&gt;</summary>
@@ -347,7 +347,7 @@
     <link href="https://jpmlblog.github.io/blog/2020/10/28/AML-use-behind-vnet/"/>
     <id>https://jpmlblog.github.io/blog/2020/10/28/AML-use-behind-vnet/</id>
     <published>2020-10-28T03:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.456Z</updated>
     
     
     <summary type="html">&lt;p&gt;Azure Machine Learning を仮想ネットワーク環境で使用する場合に、参考となる情報を列記いたします。また、具体的な作成方法などを本記事にて紹介させていただきます。  &lt;/p&gt;
@@ -375,7 +375,7 @@
     <link href="https://jpmlblog.github.io/blog/2020/10/19/AML-dataset-name/"/>
     <id>https://jpmlblog.github.io/blog/2020/10/19/AML-dataset-name/</id>
     <published>2020-10-19T03:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.443Z</updated>
     
     
     <summary type="html">&lt;p&gt;データセットの名前に漢字などの全角文字を使用した場合、登録後に Azure Machine Learning スタジオから参照できなくなる事象が報告されています。Azure Machine Learning の利用における名前付け規則などを踏まえ、現在確認されている事象について紹介いたします。  &lt;/p&gt;</summary>
@@ -417,7 +417,7 @@
     <link href="https://jpmlblog.github.io/blog/2020/09/24/AML-functions-autostop/"/>
     <id>https://jpmlblog.github.io/blog/2020/09/24/AML-functions-autostop/</id>
     <published>2020-09-24T03:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.447Z</updated>
     
     
     <summary type="html">&lt;p&gt;Azure Functions のタイマー トリガーを使用して、Azure Machine Learning のコンピューティング インスタンスを自動停止する方法を紹介します。&lt;/p&gt;</summary>
@@ -455,7 +455,7 @@
     <link href="https://jpmlblog.github.io/blog/2020/08/31/AML-IE11/"/>
     <id>https://jpmlblog.github.io/blog/2020/08/31/AML-IE11/</id>
     <published>2020-08-31T00:00:00.000Z</published>
-    <updated>2026-08-05T05:13:15.000Z</updated>
+    <updated>2026-12-26T13:03:01.448Z</updated>
     
     
     <summary type="html">&lt;p&gt;Internet Explorer 11 (IE11) 利用時に発生する現象について紹介します。&lt;/p&gt;</summary>

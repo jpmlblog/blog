@@ -27,16 +27,16 @@
 <meta property="og:site_name" content="Japan Machine Learning Support Blog">
 <meta property="og:description" content="Azure Machine Learning の AutoML ジョブにおいて、parquet ファイル形式のデータ アセットを使用した場合に発生する問題についてご紹介させていただきます。 ※ 2023&#x2F;4&#x2F;13 時点の状態となります。以降のアップデートに依って修正される可能性がある点についてご留意ください。">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-automl-issue/azureml-parquet.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-automl-issue/azureml-parquet-preview.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-automl-issue/azureml-parquet-featurization.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-automl-issue/azureml-csv-featurization.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-automl-issue/azureml-parquet.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-automl-issue/azureml-parquet-preview.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-automl-issue/azureml-parquet-featurization.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-automl-issue/azureml-csv-featurization.png">
 <meta property="article:published_time" content="2023-04-12T15:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-05T05:13:15.000Z">
+<meta property="article:modified_time" content="2026-12-26T13:03:01.441Z">
 <meta property="article:author" content="jpmlblog">
 <meta property="article:tag" content="AutoML">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://jpmlblog.github.io/images/AML-automl-issue/azureml-parquet.png">
+<meta name="twitter:image" content="https://jpmlblog.github.io/blog/images/AML-automl-issue/azureml-parquet.png">
     
   <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
   
@@ -151,7 +151,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-26T05:07:01.837Z",
+  "generated": "2026-12-26T13:03:53.446Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "indexUrls": {
     "ja": "https://jpaiblog.github.io/blog/security/",
@@ -357,13 +357,13 @@
 <hr>
 <h2 id="既知の問題の概要" data-numbered-heading><a href="#既知の問題の概要" class="headerlink" title="既知の問題の概要"></a><span class="heading-number">1.</span> 既知の問題の概要</h2><p>Azure Machine Learning Studio から AutoML ジョブを作成する際に、parquet ファイルを使用したデータ アセットを選択した場合に [タスクと設定の選択] における [特徴量化の表示] 画面において表示されるカラムがデータ アセットのものではなく、作成に使用した parquet ファイルにおけるすべてのカラム表示されてしまう問題が確認されています。<br><br></p>
 <h2 id="問題の詳細" data-numbered-heading><a href="#問題の詳細" class="headerlink" title="問題の詳細"></a><span class="heading-number">2.</span> 問題の詳細</h2><p>問題の詳細について具体的な例を挙げてご紹介します (※ 使用するデータは Scikit Learn Toy Datasets の 1 つである <a target="_blank" rel="noopener" href="https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset">Diabetes dataset</a> を使用しています)。 Azure Machine Learning Studio の [自動 ML] より画面にしたがって、自動 ML ジョブの作成を進めていきます。以下の例では、S4, S5, S6 および Y の 4 つのカラムを選択してデータ アセットを作成しています。  </p>
-<p>&#x2F;&#x2F; parquet ファイルからカラムを選択してデータ アセットを作成<br><img src="https://jpmlblog.github.io/images/AML-automl-issue/azureml-parquet.png" width=500px align="left" border="1"><br clear="left"><br></p>
+<p>&#x2F;&#x2F; parquet ファイルからカラムを選択してデータ アセットを作成<br><img src="https://jpmlblog.github.io/blog/images/AML-automl-issue/azureml-parquet.png" width=500px align="left" border="1"><br clear="left"><br></p>
 <p>preview を確認すると、作成時に選択した 4 つのカラム (S4, S5, S6 および Y) でデータ アセットが作成されていることが確認できます。  </p>
-<p>&#x2F;&#x2F; parquet ファイルから作成したデータ アセットのプレビュー<br><img src="https://jpmlblog.github.io/images/AML-automl-issue/azureml-parquet-preview.png" width=500px align="left" border="1"><br clear="left"><br></p>
+<p>&#x2F;&#x2F; parquet ファイルから作成したデータ アセットのプレビュー<br><img src="https://jpmlblog.github.io/blog/images/AML-automl-issue/azureml-parquet-preview.png" width=500px align="left" border="1"><br clear="left"><br></p>
 <p>AutoML ジョブの設定を進めていくと [タスクと設定の選択] の [特徴量化の表示] を開くと、データ アセット作成時に選択したカラム (S4, S5, S6 および Y) 以外のカラムも表示されることが確認できます (parquet ファイルのすべてのカラムが表示されています)。 こちらが本記事にてご紹介している不具合となります。  </p>
-<p>&#x2F;&#x2F; AutoML ジョブの [特徴量化の表示] の設定画面<br><img src="https://jpmlblog.github.io/images/AML-automl-issue/azureml-parquet-featurization.png" width=500px align="left" border="1"><br clear="left"><br></p>
+<p>&#x2F;&#x2F; AutoML ジョブの [特徴量化の表示] の設定画面<br><img src="https://jpmlblog.github.io/blog/images/AML-automl-issue/azureml-parquet-featurization.png" width=500px align="left" border="1"><br clear="left"><br></p>
 <p>なお、csv ファイルを使用して同様な操作により作成したデータ アセットを使用した場合には、データ アセットのカラムのみ (S4, S5, S6 および Y) が表示されています。</p>
-<p>&#x2F;&#x2F; csv ファイルから作成したデータ アセットによる [特徴量化の表示] の設定画面<br><img src="https://jpmlblog.github.io/images/AML-automl-issue/azureml-csv-featurization.png" width=500px align="left" border="1"><br clear="left"><br><br></p>
+<p>&#x2F;&#x2F; csv ファイルから作成したデータ アセットによる [特徴量化の表示] の設定画面<br><img src="https://jpmlblog.github.io/blog/images/AML-automl-issue/azureml-csv-featurization.png" width=500px align="left" border="1"><br clear="left"><br><br></p>
 <h2 id="対応状況" data-numbered-heading><a href="#対応状況" class="headerlink" title="対応状況"></a><span class="heading-number">3.</span> 対応状況</h2><p>現在、本事象は Azure Machine Learning の修正予定の項目となっております。 しかしながら、現時点ではトレーニング自体は実施可能であるため、ご利用いただく際の運用によって対応していただく必要があります。  </p>
 <p>また、本事象を原因としてお客様のビジネス インパクトが多大なものである場合には、技術サポート チームより製品開発部門に対して、本機能の開発優先度をあげるようプッシュさせていただくことも可能です。 その際には具体的な損失金額や影響を受けるユーザー数等の情報をご記載いただいたうえで、サポート リクエスト発行いただきご相談ください。  </p>
 <p>Azure サポート リクエストは下記サイトの情報を参考に発行いただけます。 一般的に、<a target="_blank" rel="noopener" href="https://portal.azure.com/">Azure portal</a> の [ヘルプとサポート] から [新しいサポート リクエスト] を作成頂くことをお勧めいたします。</p>
@@ -388,8 +388,8 @@
 	
 		<div class="art-item-footer">
 				
-					<span class="art-item-left"><i class="icon icon-chevron-thin-left"></i>prev：<a href="/blog/2025/04/10/AML_deprecate-CLI-v1/" rel="prev"  title="Azure CLI の Azure Machine Learning 拡張機能 v1 の廃止に伴う影響について">
-						Azure CLI の Azure Machine Learning 拡張機能 v1 の廃止に伴う影響について 
+					<span class="art-item-left"><i class="icon icon-chevron-thin-left"></i>prev：<a href="/blog/2025/04/10/AML_deprecate-SDK-v1/" rel="prev"  title="Azure Machine Learning SDK v1 の廃止に伴い発生するアクションについて">
+						Azure Machine Learning SDK v1 の廃止に伴い発生するアクションについて 
 					</a></span>
 				
 				

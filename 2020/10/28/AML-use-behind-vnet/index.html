@@ -28,12 +28,12 @@
 <meta property="og:description" content="Azure Machine Learning を仮想ネットワーク環境で使用する場合に、参考となる情報を列記いたします。また、具体的な作成方法などを本記事にて紹介させていただきます。    仮想ネットワークの分離とプライバシーの概要   仮想ネットワークを使用して Azure Machine Learning ワークスペースをセキュリティで保護する   Azure 仮想ネットワークで Azure M">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://docs.microsoft.com/ja-jp/azure/machine-learning/media/how-to-network-security-overview/secure-workspace-resources.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Studio-error.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Home-menu-error.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Notebooks-menu-error.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Compute-menu-error.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-use-behind-vnet/AML-Studio-error.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-use-behind-vnet/AML-Home-menu-error.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-use-behind-vnet/AML-Notebooks-menu-error.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-use-behind-vnet/AML-Compute-menu-error.png">
 <meta property="article:published_time" content="2020-10-28T03:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-05T05:13:15.000Z">
+<meta property="article:modified_time" content="2026-12-26T13:03:01.456Z">
 <meta property="article:author" content="jpmlblog">
 <meta property="article:tag" content="仮想ネットワーク">
 <meta property="article:tag" content="Private Link">
@@ -153,7 +153,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-26T05:07:01.837Z",
+  "generated": "2026-12-26T13:03:53.446Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "indexUrls": {
     "ja": "https://jpaiblog.github.io/blog/security/",
@@ -476,7 +476,7 @@
 </li>
 </ul>
 <p>パブリック インターネット経由でアクセスした際に表示されるエラーメッセージを以下に紹介します。  </p>
-<h3 id="Studio-アクセスが失敗する場合" data-numbered-heading><a href="#Studio-アクセスが失敗する場合" class="headerlink" title="Studio アクセスが失敗する場合"></a><span class="heading-number">2.1</span> Studio アクセスが失敗する場合</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Studio-error.png" width=400px align="left" border="1"><br clear="left"> </p>
+<h3 id="Studio-アクセスが失敗する場合" data-numbered-heading><a href="#Studio-アクセスが失敗する場合" class="headerlink" title="Studio アクセスが失敗する場合"></a><span class="heading-number">2.1</span> Studio アクセスが失敗する場合</h3><p><img src="https://jpmlblog.github.io/blog/images/AML-use-behind-vnet/AML-Studio-error.png" width=400px align="left" border="1"><br clear="left"> </p>
 <p>NSG を使用してインターネット接続を制限している場合、仮想ネットワーク上のリソースからであっても Azure Machine Learning Studio へのアクセスが出来ない場合があります。下記サイトに記載されております通り、AzureFrontDoor.Frontend のサービス タグ宛の通信を許可する必要がある点についてご留意ください。  </p>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-enable-studio-virtual-network#access-the-studio-from-a-resource-inside-the-vnet">Azure 仮想ネットワークで Azure Machine Learning Studio を使用する #VNet 内のリソースから Studio にアクセスする</a>  <blockquote>
@@ -485,18 +485,18 @@
 </blockquote>
 </li>
 </ul>
-<h3 id="Home-メニュー-アクセス時のエラー" data-numbered-heading><a href="#Home-メニュー-アクセス時のエラー" class="headerlink" title="Home メニュー アクセス時のエラー"></a><span class="heading-number">2.2</span> Home メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Home-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
+<h3 id="Home-メニュー-アクセス時のエラー" data-numbered-heading><a href="#Home-メニュー-アクセス時のエラー" class="headerlink" title="Home メニュー アクセス時のエラー"></a><span class="heading-number">2.2</span> Home メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/blog/images/AML-use-behind-vnet/AML-Home-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
 <blockquote>
 <p>REQUEST_SEND_ERROR: Your request for data wasn’t sent. Here are some things to try: Check your network and internet connection, make sure a proxy server is not blocking your connection, follow our guidelines if you’re using a private link, and check if you have AdBlock turned on.</p>
 </blockquote>
-<h3 id="Notebooks-メニュー-アクセス時のエラー" data-numbered-heading><a href="#Notebooks-メニュー-アクセス時のエラー" class="headerlink" title="Notebooks メニュー アクセス時のエラー"></a><span class="heading-number">2.3</span> Notebooks メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Notebooks-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
+<h3 id="Notebooks-メニュー-アクセス時のエラー" data-numbered-heading><a href="#Notebooks-メニュー-アクセス時のエラー" class="headerlink" title="Notebooks メニュー アクセス時のエラー"></a><span class="heading-number">2.3</span> Notebooks メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/blog/images/AML-use-behind-vnet/AML-Notebooks-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
 <blockquote>
 <p>403: You are not authorized to access this resource. You are not authorized to access this resource.</p>
 </blockquote>
 <blockquote>
 <p>Request authorization to storage account failed. Storage account might be behind a VNET. Please go to the Compute tab, create a compute instance, and launch Jupyter or Jupyter Lab to use your files and notebooks.</p>
 </blockquote>
-<h3 id="Compute-メニュー-アクセス時のエラー" data-numbered-heading><a href="#Compute-メニュー-アクセス時のエラー" class="headerlink" title="Compute メニュー アクセス時のエラー"></a><span class="heading-number">2.4</span> Compute メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/images/AML-use-behind-vnet/AML-Compute-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
+<h3 id="Compute-メニュー-アクセス時のエラー" data-numbered-heading><a href="#Compute-メニュー-アクセス時のエラー" class="headerlink" title="Compute メニュー アクセス時のエラー"></a><span class="heading-number">2.4</span> Compute メニュー アクセス時のエラー</h3><p><img src="https://jpmlblog.github.io/blog/images/AML-use-behind-vnet/AML-Compute-menu-error.png" width=700px align="left" border="1"><br clear="left">  </p>
 <blockquote>
 <p>403: You are not authorized to access this resource. You are not authorized to access this resource.</p>
 </blockquote>

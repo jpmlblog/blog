@@ -27,22 +27,22 @@
 <meta property="og:site_name" content="Japan Machine Learning Support Blog">
 <meta property="og:description" content="モデルを仮想ネットワーク上の ACI にデプロイする方法について紹介します。   Azure Machine Learning に仮想ネットワーク (Azure Virtual Network: VNET) を使用することで、機械学習のライフサイクルをセキュリティで保護することが可能になります。例えば、ACI を仮想ネットワークに置くことで、Web エンドポイントをパブリック インターネットから保">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-vnet1.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-vnet2.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-vnet3.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-subnet1.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-subnet2.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-aci.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-nsg.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-change-nsg.png">
-<meta property="og:image" content="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-compute.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-vnet1.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-vnet2.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-vnet3.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-subnet1.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-subnet2.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-aci.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-nsg.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-change-nsg.png">
+<meta property="og:image" content="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-compute.png">
 <meta property="article:published_time" content="2020-08-18T03:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-05T05:13:15.000Z">
+<meta property="article:modified_time" content="2026-12-26T13:03:01.445Z">
 <meta property="article:author" content="jpmlblog">
 <meta property="article:tag" content="Azure Container Instances">
 <meta property="article:tag" content="仮想ネットワーク">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-vnet1.png">
+<meta name="twitter:image" content="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-vnet1.png">
     
   <link href='https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.5/waves.min.css' integrity="sha384-ckDmEDvQUsNyHnS8/myY7d25amEgu2t11KCsKttB2bMX8k5tCj/j7UBLm7fEp7zV" crossorigin="anonymous" rel='stylesheet'>
   
@@ -157,7 +157,7 @@
   </div>
 </aside>
 <script type="application/json" id="security-feed">{
-  "generated": "2026-12-26T05:07:01.837Z",
+  "generated": "2026-12-26T13:03:53.446Z",
   "indexUrl": "https://jpaiblog.github.io/blog/security/",
   "indexUrls": {
     "ja": "https://jpaiblog.github.io/blog/security/",
@@ -378,23 +378,23 @@
 <p>「<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/virtual-network/manage-subnet-delegation#create-the-virtual-network">サブネットの委任を追加または削除する - 仮想ネットワークの作成</a>」 の手順に従って仮想ネットワークの作成を進めます。</p>
 <ul>
 <li><p>[基本] タブの設定例です。仮想ネットワークはワークスペースと同じリソースグループに作成します。同じリソースグル―プの既存の仮想ネットワークでも使用可能です。名前、地域は任意です。  </p>
- <img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-vnet1.png" width=600px>  
+ <img src="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-vnet1.png" width=600px>  
 </li>
 <li><p>[IP アドレス] タブの設定例です。仮想ネットワークの IP アドレス帯は任意で変更可能です。サブネットはそのままで進めます。  </p>
- <img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-vnet2.png" width=600px></li>
+ <img src="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-vnet2.png" width=600px></li>
 </ul>
 <p>[セキュリティ]、[タグ] タブも既定のまま進めると下記の画面に進みます。手順例では、リソースグループ amlrg に amlvnet1 という仮想ネットワークが作成されます。  </p>
-   <img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-vnet3.png" width=350px>  
+   <img src="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-vnet3.png" width=350px>  
 <br>  
 
 <hr>
 <h2 id="サブネットの作成例" data-numbered-heading><a href="#サブネットの作成例" class="headerlink" title="サブネットの作成例"></a><span class="heading-number">2.</span> サブネットの作成例</h2><p>作成した仮想ネットワークにサブネットを作成します。「<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/virtual-network/manage-subnet-delegation#delegate-a-subnet-to-an-azure-service">サブネットの委任を追加または削除する - サブネットを Azure サービスに委任する</a>」 の手順に従って進めます。  </p>
 <ul>
 <li><p>サブネットの作成例です。名前、アドレス範囲は任意です。サブネットの委任に <code>Microsoft.ContainerInstance/containerGroups</code> を指定します。  </p>
- <img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-subnet1.png" width=250px></li>
+ <img src="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-subnet1.png" width=250px></li>
 </ul>
 <p>ここまで進めると、amlvnet1 配下に default と amlsubnet1 サブネットが存在し、amlsubnet1 には委任先に <code>Microsoft.ContainerInstance/containerGroups</code> が設定されていることが確認できます。  </p>
-<img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-subnet2.png" width=750px>  
+<img src="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-subnet2.png" width=750px>  
 <br>
 
 <hr>
@@ -407,18 +407,18 @@
  <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> azureml.core.webservice <span class="keyword">import</span> AciWebservice, Webservice</span><br><span class="line"><span class="keyword">from</span> azureml.core.model <span class="keyword">import</span> Model</span><br><span class="line"></span><br><span class="line">deployment_config = AciWebservice.deploy_configuration(cpu_cores = <span class="number">1</span>, memory_gb = <span class="number">1</span>,</span><br><span class="line">    vnet_name = <span class="string">&quot;amlvnet1&quot;</span>, subnet_name = <span class="string">&quot;amlsubnet1&quot;</span>)</span><br><span class="line">service = Model.deploy(ws, <span class="string">&quot;aciservice&quot;</span>, [model], inference_config, deployment_config)</span><br><span class="line">service.wait_for_deployment(show_output = <span class="literal">True</span>)</span><br></pre></td></tr></table></figure></li>
 </ul>
 <p>作成された REST エンドポイントは、Azure Machine Learning ポータルの [エンドポイント] から確認できます。以下画像では REST エンドポイントは <code>http://10.0.1.4/score</code> となっています。  </p>
-<img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-aci.png" width=600px>  
+<img src="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-aci.png" width=600px>  
 <br>
 
 <hr>
 <h2 id="参考-Web-サービスの動作確認例" data-numbered-heading><a href="#参考-Web-サービスの動作確認例" class="headerlink" title="参考: Web サービスの動作確認例"></a><span class="heading-number">4.</span> 参考: Web サービスの動作確認例</h2><p>Web サービスと同じ仮想ネットワーク上にあるコンピュート インスタンスから Web リクエストを実行する方法を紹介します。まず、<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-enable-virtual-network#compute-clusters--instances">こちらのサイト</a> を参照し、ネットワーク セキュリティ グループ (NSG) を作成します。下記画像ではリージョンの指定を省略しています。  </p>
-<img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-nsg.png" width=800px>  
+<img src="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-nsg.png" width=800px>  
 
 <p>作成した NSG を amlvnet1 の default サブネットに設定します。  </p>
-<img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-change-nsg.png" width=500px>  
+<img src="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-change-nsg.png" width=500px>  
 
 <p>amlvnet1 の default サブネットに Compute Instance を作成します。  </p>
-<img src="https://jpmlblog.github.io/images/AML-deploy-aci-vnet/AML-create-compute.png" width=500px>  
+<img src="https://jpmlblog.github.io/blog/images/AML-deploy-aci-vnet/AML-create-compute.png" width=500px>  
 
 <p>作成したコンピュート インスタンス上で以下のコードを実行します。<a target="_blank" rel="noopener" href="https://docs.microsoft.com/ja-jp/azure/machine-learning/how-to-consume-web-service#call-the-service-python">こちら</a> のサイトの手順が参考になります。  </p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> requests</span><br><span class="line"><span class="keyword">import</span> json</span><br><span class="line"></span><br><span class="line">scoring_uri = <span class="string">&#x27;http://10.0.1.4/score&#x27;</span></span><br><span class="line"></span><br><span class="line">data = &#123;<span class="string">&quot;data&quot;</span>:</span><br><span class="line">       [[ *** モデルに併せてデータを設定ください *** ]]</span><br><span class="line">       &#125;</span><br><span class="line"></span><br><span class="line">input_data  = json.dumps(rawdata)</span><br><span class="line"></span><br><span class="line">headers = &#123;<span class="string">&#x27;Content-Type&#x27;</span>: <span class="string">&#x27;application/json&#x27;</span>&#125;</span><br><span class="line">resp = requests.post(scoring_uri, input_data , headers=headers)</span><br><span class="line"><span class="built_in">print</span>(resp.text)</span><br></pre></td></tr></table></figure>
